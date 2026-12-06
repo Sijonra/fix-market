@@ -12,10 +12,10 @@ export async function getProducts() {
       unit,
       price,
       is_active,
-      categories (
+      category:categories (
         name
       ),
-      brands (
+      brand:brands (
         name
       )
     `

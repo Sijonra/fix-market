@@ -134,7 +134,7 @@ export function validateProductData(formData: FormData): ValidationResult {
   }
 
   // ISACTIVE
-  const rawIsActive = formData.get('is_active');
+  const rawIsActive = formData.get('isActive');
   const isActive = rawIsActive === 'on' || rawIsActive === 'true';
 
   return {

@@ -20,6 +20,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -39,6 +40,7 @@ export type Database = {
           name: string
           parent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -68,6 +70,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -90,6 +93,7 @@ export type Database = {
           location_id: string
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -123,39 +127,50 @@ export type Database = {
       }
       products: {
         Row: {
+          brand_id: string | null
           category_id: string
           created_at: string | null
           description: string | null
           id: string
-          is_active: boolean | null
+          is_active: boolean
           name: string
           price: number
           sku: string | null
           unit: Database["public"]["Enums"]["product_unit"]
         }
+        ComputedFields: never
         Insert: {
+          brand_id?: string | null
           category_id: string
           created_at?: string | null
           description?: string | null
           id?: string
-          is_active?: boolean | null
+          is_active?: boolean
           name: string
           price: number
           sku?: string | null
           unit: Database["public"]["Enums"]["product_unit"]
         }
         Update: {
+          brand_id?: string | null
           category_id?: string
           created_at?: string | null
           description?: string | null
           id?: string
-          is_active?: boolean | null
+          is_active?: boolean
           name?: string
           price?: number
           sku?: string | null
           unit?: Database["public"]["Enums"]["product_unit"]
         }
         Relationships: [
+          {
+            foreignKeyName: "products_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "products_category_id_fkey"
             columns: ["category_id"]
@@ -172,6 +187,7 @@ export type Database = {
           id: string
           role: Database["public"]["Enums"]["role"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           full_name: string
@@ -191,7 +207,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_my_role: { Args: never; Returns: Database["public"]["Enums"]["role"] }
+      get_my_role: {
+        Args: Record<PropertyKey, never>
+        Returns: Database["public"]["Enums"]["role"]
+      }
     }
     Enums: {
       product_unit: "pcs" | "kg" | "pack" | "m" | "l"

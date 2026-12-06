@@ -47,6 +47,11 @@ export const ERROR_MESSAGES = {
   invalid_product_sku_length: `Артикул должен содержать от 1 до ${PRODUCT_SKU_MAX_LENGTH} символов`,
   invalid_product_category: 'Выбрана неверная категория',
   invalid_product_brand: 'Выбран неверный бренд',
+  duplicate_sku: 'Такой артикул уже существует',
+  invalid_reference: '',
+  invalid_product_data: 'Неверные данные',
+  invalid_product_id: 'Некорректная ссылка или товар не найден',
+  product_not_found: 'Товар не найден',
 } as const;
 
 export type TErrorCode = keyof typeof ERROR_MESSAGES;

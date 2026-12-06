@@ -14,6 +14,7 @@ export async function getProductById(id: string) {
       brand_id,
       unit,
       price,
+      sku,
       is_active
     `
     )
