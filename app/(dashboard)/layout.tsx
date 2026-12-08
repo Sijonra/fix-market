@@ -6,6 +6,7 @@ import {
   ROUTE_BRANDS,
   ROUTE_CATEGORIES,
   ROUTE_LOCATIONS,
+  ROUTE_PRODUCTS,
 } from '@/lib/constants/routes';
 
 interface ILayout {
@@ -22,6 +23,7 @@ export default async function Layout({ children }: ILayout) {
           <Link href={ROUTE_CATEGORIES}>Категории</Link>
           <Link href={ROUTE_LOCATIONS}>Локации</Link>
           <Link href={ROUTE_BRANDS}>Бренды</Link>
+          <Link href={ROUTE_PRODUCTS}>Товары</Link>
         </nav>
         <div>{full_name}</div>
         <div>Роль: {role}</div>
