@@ -20,7 +20,8 @@ export async function getProducts() {
       )
     `
     )
-    .order('created_at', { ascending: false });
+    .order('name', { ascending: true })
+    .order('id', { ascending: true });
 
   if (error) {
     console.error(error);

@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { UUID_REGEX } from '@/lib/helpers/regex';
 import { redirectToError } from '@/lib/helpers/redirectToError';
 import { productEditRoute, ROUTE_PRODUCTS } from '@/lib/constants/routes';
-import { validateProductData } from '../validation/validateProduct';
+import { validateProductData } from '@/lib/validation/validateProduct';
 
 export async function updateProduct(id: string, formData: FormData) {
   if (!UUID_REGEX.test(id)) {

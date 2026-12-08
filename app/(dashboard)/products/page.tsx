@@ -32,9 +32,20 @@ export default async function ProductsPage({ searchParams }: IProductsPage) {
     );
   }
 
+  const priceFormatter = new Intl.NumberFormat('ru-RU', {
+    style: 'currency',
+    currency: 'RUB',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
   const productsRows =
     products?.length !== 0 && products !== null ? (
       products.map((product) => {
+        const formattedPrice = priceFormatter.format(Number(product.price));
+        const unitLabel = PRODUCT_UNIT_LABELS[product.unit];
+        const priceWithUnit = `${formattedPrice} / ${unitLabel}`;
+
         return (
           <TableRow key={product.id}>
             <TableCell>
@@ -45,8 +56,7 @@ export default async function ProductsPage({ searchParams }: IProductsPage) {
             </TableCell>
             <TableCell>{product.category.name}</TableCell>
             <TableCell>{product.brand?.name ?? '—'}</TableCell>
-            <TableCell>{PRODUCT_UNIT_LABELS[product.unit]}</TableCell>
-            <TableCell>{product.price}</TableCell>
+            <TableCell>{priceWithUnit}</TableCell>
             <TableCell>
               <Button
                 render={<Link href={productEditRoute(product.id)}></Link>}
@@ -63,7 +73,7 @@ export default async function ProductsPage({ searchParams }: IProductsPage) {
       })
     ) : (
       <TableRow>
-        <TableCell colSpan={6} className="h-24 text-center">
+        <TableCell colSpan={5} className="h-24 text-center">
           Нет товаров
         </TableCell>
       </TableRow>
@@ -84,7 +94,6 @@ export default async function ProductsPage({ searchParams }: IProductsPage) {
             <TableHead>Название</TableHead>
             <TableHead>Категория</TableHead>
             <TableHead>Бренд</TableHead>
-            <TableHead>Единица измерения</TableHead>
             <TableHead>Цена</TableHead>
             <TableHead>Действия</TableHead>
           </TableRow>

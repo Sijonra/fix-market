@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { redirectToError } from '@/lib/helpers/redirectToError';
 import { ROUTE_PRODUCTS } from '@/lib/constants/routes';
-import { validateProductData } from '../validation/validateProduct';
+import { validateProductData } from '@/lib/validation/validateProduct';
 
 export async function createProduct(formData: FormData) {
   const validation = validateProductData(formData);

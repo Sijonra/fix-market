@@ -23,6 +23,8 @@ import {
   PRODUCT_NAME_MAX_LENGTH,
   PRODUCT_SKU_MAX_LENGTH,
 } from '@/lib/constants/products';
+import { Textarea } from '@/components/ui/textarea';
+import type { IProductCategoryOption } from '@/lib/types/productTypes';
 
 export interface SelectOption {
   id: string;
@@ -42,7 +44,7 @@ export interface ProductFormDefaults {
 
 interface IProductForm {
   action: (formData: FormData) => void | Promise<void>;
-  categoryOptions: SelectOption[];
+  categoryOptions: IProductCategoryOption[];
   brandOptions: SelectOption[];
   defaults?: ProductFormDefaults;
   submitButtonText?: string;
@@ -57,7 +59,7 @@ export default function ProductForm({
 }: IProductForm) {
   const categoryItems = categoryOptions.map((category) => ({
     value: category.id,
-    label: category.name,
+    label: category.label,
   }));
 
   const brandItems = [
@@ -113,12 +115,12 @@ export default function ProductForm({
         <Label htmlFor="description" className="text-base sm:text-lg">
           Описание
         </Label>
-        <Input
+        <Textarea
           id="description"
           name="description"
           defaultValue={defaults?.description ?? ''}
           placeholder="Необязательно"
-          className="h-12 text-base sm:text-lg"
+          className="min-h-24 text-base sm:text-lg"
           maxLength={PRODUCT_DESCRIPTION_MAX_LENGTH}
         />
       </div>

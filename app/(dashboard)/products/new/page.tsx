@@ -2,9 +2,9 @@ import { ErrorBanner } from '@/components/shared/ErrorBanner';
 import ErrorFallback from '@/components/shared/ErrorFallback';
 import ProductForm from '@/app/(dashboard)/products/ProductForm';
 import { getErrorMessage } from '@/lib/errors';
-import { getParentCategoryOptions } from '@/lib/queries/getParentCategoryOptions';
 import { createProduct } from '@/lib/actions/createProduct';
 import { getBrandOptions } from '@/lib/queries/getBrandOptions';
+import { getProductCategoryOptions } from '@/lib/queries/getProductCategoryOptions';
 
 interface INewProductPage {
   searchParams: Promise<{ error?: string }>;
@@ -19,7 +19,7 @@ export default async function NewProductPage({
   const [
     { data: categories, error: categoriesError },
     { data: brands, error: brandsError },
-  ] = await Promise.all([getParentCategoryOptions(), getBrandOptions()]);
+  ] = await Promise.all([getProductCategoryOptions(), getBrandOptions()]);
 
   if (categoriesError || brandsError) {
     return (

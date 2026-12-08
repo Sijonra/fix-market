@@ -6,8 +6,8 @@ import { getErrorMessage } from '@/lib/errors';
 import { UUID_REGEX } from '@/lib/helpers/regex';
 import { getBrandOptions } from '@/lib/queries/getBrandOptions';
 import { getProductById } from '@/lib/queries/getProductById';
-import { getParentCategoryOptions } from '@/lib/queries/getParentCategoryOptions';
 import { updateProduct } from '@/lib/actions/updateProduct';
+import { getProductCategoryOptions } from '@/lib/queries/getProductCategoryOptions';
 
 interface IEditProductPage {
   params: Promise<{ id: string }>;
@@ -27,7 +27,7 @@ export default async function EditProductPage({
 
   const [productResult, categoriesResult, brandsResult] = await Promise.all([
     getProductById(id),
-    getParentCategoryOptions(),
+    getProductCategoryOptions(),
     getBrandOptions(),
   ]);
 
@@ -46,10 +46,7 @@ export default async function EditProductPage({
   const errorMessage = getErrorMessage(errorCode);
   const updateProductWithId = updateProduct.bind(null, id);
 
-  const brandOptions = (brands ?? []).map((brand) => ({
-    id: brand.id,
-    name: brand.name,
-  }));
+  const brandOptions = brands ?? [];
 
   return (
     <div className="w-full max-w-5xl px-4 py-8 sm:px-6">
