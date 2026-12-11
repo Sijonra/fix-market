@@ -113,7 +113,7 @@ export function validateProductData(formData: FormData): ValidationResult {
   const trimmedBrandId =
     typeof rawBrandId === 'string' ? rawBrandId.trim() : '';
   let brandId: string | null = null;
-  if (trimmedBrandId !== '' && trimmedBrandId !== NO_BRAND_VALUE) {
+  if (trimmedBrandId !== NO_BRAND_VALUE) {
     if (!UUID_REGEX.test(trimmedBrandId)) {
       return { ok: false, error: 'invalid_product_brand' };
     }
