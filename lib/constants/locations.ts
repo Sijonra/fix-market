@@ -1,1 +1,2 @@
 export const LOCATION_NAME_MAX_LENGTH = 100;
+export const MAX_LOCATION_RESULTS = 10;
