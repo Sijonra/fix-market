@@ -8,10 +8,13 @@ import { getBrandOptions } from '@/lib/queries/getBrandOptions';
 import { getProductById } from '@/lib/queries/getProductById';
 import { updateProduct } from '@/lib/actions/updateProduct';
 import { getProductCategoryOptions } from '@/lib/queries/getProductCategoryOptions';
+import { getProductLocationsById } from '@/lib/queries/getProductLocationsById';
+import { searchAvailableProductLocations } from '@/lib/queries/searchAvailableProductLocations';
+import ProductLocationsManager from '@/app/(dashboard)/products/ProductLocationsManager';
 
 interface IEditProductPage {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; q?: string }>;
 }
 
 export default async function EditProductPage({
@@ -19,21 +22,33 @@ export default async function EditProductPage({
   searchParams,
 }: IEditProductPage) {
   const { id } = await params;
-  const { error: errorCode } = await searchParams;
+  const { error: errorCode, q = '' } = await searchParams;
 
   if (!UUID_REGEX.test(id)) {
     notFound();
   }
 
-  const [productResult, categoriesResult, brandsResult] = await Promise.all([
+  const [
+    productResult,
+    categoriesResult,
+    brandsResult,
+    linkedLocationsResult,
+    availableLocationsResult,
+  ] = await Promise.all([
     getProductById(id),
     getProductCategoryOptions(),
     getBrandOptions(),
+    getProductLocationsById(id),
+    searchAvailableProductLocations(q, id),
   ]);
 
   const { data: product, error: productError } = productResult;
   const { data: categories, error: categoriesError } = categoriesResult;
   const { data: brands, error: brandsError } = brandsResult;
+  const { data: linkedLocations, error: linkedLocationsError } =
+    linkedLocationsResult;
+  const { data: availableLocations, error: availableLocationsError } =
+    availableLocationsResult;
 
   if (productError || categoriesError || brandsError) {
     return <ErrorFallback errorMessage="Ошибка при загрузке данных товара" />;
@@ -73,6 +88,12 @@ export default async function EditProductPage({
           }}
         />
       </div>
+      <ProductLocationsManager
+        productId={id}
+        searchQuery={q}
+        linkedLocations={linkedLocations ?? []}
+        availableLocations={availableLocations ?? []}
+      />
     </div>
   );
 }

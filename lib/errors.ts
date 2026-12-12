@@ -30,6 +30,9 @@ export const ERROR_MESSAGES = {
     'Выбранная локация больше не существует. Пожалуйста, выберите другую и попробуйте снова',
   duplicate_location:
     'Локация с таким названием уже существует в этом разделе.',
+  location_already_added: 'Такая локация уже добавлена',
+  product_or_location_not_found: 'Не удалось найти товар или локацию',
+  location_already_removed: 'Локация уже удалена',
 
   // brands
   invalid_brand_id: 'Некорректная ссылка или бренд не найден.',
