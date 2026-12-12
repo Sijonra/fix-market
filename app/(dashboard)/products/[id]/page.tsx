@@ -11,10 +11,11 @@ import { getProductCategoryOptions } from '@/lib/queries/getProductCategoryOptio
 import { getProductLocationsById } from '@/lib/queries/getProductLocationsById';
 import { searchAvailableProductLocations } from '@/lib/queries/searchAvailableProductLocations';
 import ProductLocationsManager from '@/app/(dashboard)/products/ProductLocationsManager';
+import { LOCATION_SEARCH_MAX_LENGTH } from '@/lib/constants/products';
 
 interface IEditProductPage {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string; q?: string }>;
+  searchParams: Promise<{ error?: string; locationQuery?: string | string[] }>;
 }
 
 export default async function EditProductPage({
@@ -22,11 +23,15 @@ export default async function EditProductPage({
   searchParams,
 }: IEditProductPage) {
   const { id } = await params;
-  const { error: errorCode, q = '' } = await searchParams;
+  const { error: errorCode, locationQuery: rawLocationQuery } =
+    await searchParams;
 
   if (!UUID_REGEX.test(id)) {
     notFound();
   }
+
+  const searchQuery =
+    typeof rawLocationQuery === 'string' ? rawLocationQuery : '';
 
   const [
     productResult,
@@ -39,7 +44,7 @@ export default async function EditProductPage({
     getProductCategoryOptions(),
     getBrandOptions(),
     getProductLocationsById(id),
-    searchAvailableProductLocations(q, id),
+    searchAvailableProductLocations(searchQuery, id),
   ]);
 
   const { data: product, error: productError } = productResult;
@@ -90,9 +95,11 @@ export default async function EditProductPage({
       </div>
       <ProductLocationsManager
         productId={id}
-        searchQuery={q}
+        searchQuery={searchQuery}
         linkedLocations={linkedLocations ?? []}
         availableLocations={availableLocations ?? []}
+        linkedError={!!linkedLocationsError}
+        searchError={!!availableLocationsError}
       />
     </div>
   );

@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { MAX_LOCATION_RESULTS } from '@/lib/constants/locations';
+import { LOCATION_SEARCH_MAX_LENGTH } from '@/lib/constants/products';
 
 function escapeIlikePattern(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
@@ -28,9 +29,12 @@ export async function searchAvailableProductLocations(
     .map((row) => row.location_id)
     .filter((id): id is string => Boolean(id));
 
-  const trimmed = query.trim();
-  const escaped = escapeIlikePattern(trimmed);
-  const pattern = trimmed ? `%${escaped}%` : '%';
+  const normalizedQuery =
+    typeof query === 'string'
+      ? query.trim().slice(0, LOCATION_SEARCH_MAX_LENGTH)
+      : '';
+  const escaped = escapeIlikePattern(normalizedQuery);
+  const pattern = normalizedQuery ? `%${escaped}%` : '%';
 
   let locationsQuery = supabase
     .from('locations')

@@ -32,11 +32,6 @@ export async function removeProductLocation(
 
   if (error) {
     console.error('Ошибка отвязки локации от товара:', error);
-
-    if (error.code === '23503') {
-      redirectToError(editPath, 'product_or_location_not_found');
-    }
-
     redirectToError(editPath, 'database_error');
   }
 
