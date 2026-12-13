@@ -13,6 +13,7 @@ import {
 import { PRODUCT_UNIT_LABELS } from '@/lib/constants/productUnits';
 import { productEditRoute, ROUTE_PRODUCTS } from '@/lib/constants/routes';
 import { getErrorMessage } from '@/lib/errors';
+import { formatPriceWithUnit } from '@/lib/helpers/formatPrice';
 import { getProducts } from '@/lib/queries/getProducts';
 import Link from 'next/link';
 
@@ -32,20 +33,11 @@ export default async function ProductsPage({ searchParams }: IProductsPage) {
     );
   }
 
-  const priceFormatter = new Intl.NumberFormat('ru-RU', {
-    style: 'currency',
-    currency: 'RUB',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-
   const productsRows =
     products?.length !== 0 && products !== null ? (
       products.map((product) => {
-        const formattedPrice = priceFormatter.format(Number(product.price));
         const unitLabel = PRODUCT_UNIT_LABELS[product.unit];
-        const priceWithUnit = `${formattedPrice} / ${unitLabel}`;
-
+        const priceWithUnit = formatPriceWithUnit(product.price, unitLabel);
         return (
           <TableRow key={product.id}>
             <TableCell>
