@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { MAX_LOCATION_RESULTS } from '@/lib/constants/locations';
 import { LOCATION_SEARCH_MAX_LENGTH } from '@/lib/constants/products';
-import { escapeIlikePattern } from '@/lib/helpers/regex';
+import { escapeIlikePattern } from '@/lib/helpers/escapeIlikePattern';
 
 export async function searchAvailableProductLocations(
   query: string,

@@ -1,0 +1,183 @@
+import {
+  CATALOG_MAX_PAGE,
+  CATALOG_PAGE_SIZE,
+  CATALOG_SEARCH_MAX_LENGTH,
+  CATALOG_SEARCH_MAX_WORDS,
+} from '@/lib/constants/catalog';
+import type { ProductUnit } from '@/lib/constants/productUnits';
+import { buildCategoryPath } from '@/lib/helpers/buildCategoryPath';
+import { createClient } from '@/lib/supabase/server';
+import { escapeIlikePattern } from '@/lib/helpers/escapeIlikePattern';
+import { PostgrestError } from '@supabase/supabase-js';
+
+export interface ICatalogProductLocation {
+  id: string;
+  name: string;
+}
+
+export interface ICatalogProductItem {
+  id: string;
+  name: string;
+  unit: ProductUnit;
+  price: number | string;
+  brandName: string | null;
+  categoryPath: string | null;
+  locations: ICatalogProductLocation[];
+}
+
+export interface IGetCatalogProductsParams {
+  q?: string;
+  page?: number;
+}
+
+export interface IGetCatalogProductsResult {
+  data: ICatalogProductItem[] | null;
+  count: number | null;
+  page: number;
+  error: PostgrestError | null;
+}
+
+function normalizePage(rawPage: number | undefined): number {
+  if (
+    typeof rawPage !== 'number' ||
+    !Number.isInteger(rawPage) ||
+    rawPage < 1
+  ) {
+    return 1;
+  }
+
+  return Math.min(rawPage, CATALOG_MAX_PAGE);
+}
+
+function extractSearchWords(rawQ: string): string[] {
+  const cleanQ = rawQ.trim().slice(0, CATALOG_SEARCH_MAX_LENGTH);
+  if (!cleanQ) {
+    return [];
+  }
+
+  return cleanQ.split(/\s+/).filter(Boolean).slice(0, CATALOG_SEARCH_MAX_WORDS);
+}
+
+export async function getCatalogProducts(
+  params: IGetCatalogProductsParams = {}
+): Promise<IGetCatalogProductsResult> {
+  const supabase = await createClient();
+  const words = extractSearchWords(params.q ?? '');
+
+  const buildProductsQuery = (targetPage: number) => {
+    const from = (targetPage - 1) * CATALOG_PAGE_SIZE;
+    const to = from + CATALOG_PAGE_SIZE - 1;
+
+    let query = supabase
+      .from('products')
+      .select(
+        `
+        id,
+        name,
+        unit,
+        price,
+        category_id,
+        brand:brands (
+          name
+        ),
+        product_locations (
+          location:locations (
+            id,
+            name
+          )
+        )
+      `,
+        { count: 'exact' }
+      )
+      .eq('is_active', true);
+
+    for (const word of words) {
+      const escaped = escapeIlikePattern(word);
+      query = query.ilike('name', `%${escaped}%`);
+    }
+
+    return query
+      .order('name', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, to);
+  };
+
+  const initialPage = normalizePage(params.page);
+  let actualPage = initialPage;
+
+  const categoriesPromise = supabase
+    .from('categories')
+    .select('id, name, parent_id');
+
+  let productsResult = await buildProductsQuery(initialPage);
+  const categoriesResult = await categoriesPromise;
+
+  if (productsResult.error?.code === 'PGRST103' && initialPage > 1) {
+    actualPage = 1;
+    productsResult = await buildProductsQuery(1);
+  }
+
+  if (productsResult.error) {
+    console.error('Ошибка загрузки товаров каталога:', productsResult.error);
+    return {
+      data: null,
+      count: null,
+      page: actualPage,
+      error: productsResult.error,
+    };
+  }
+
+  if (categoriesResult.error) {
+    console.error(
+      'Ошибка загрузки категорий для каталога:',
+      categoriesResult.error
+    );
+    return {
+      data: null,
+      count: null,
+      page: actualPage,
+      error: categoriesResult.error,
+    };
+  }
+
+  const categoryNodes = categoriesResult.data ?? [];
+  const categoryById = new Map(categoryNodes.map((node) => [node.id, node]));
+
+  const rows = productsResult.data ?? [];
+
+  const items: ICatalogProductItem[] = rows.map((row) => {
+    const brandObj = Array.isArray(row.brand) ? row.brand[0] : row.brand;
+    const categoryNode = row.category_id
+      ? categoryById.get(row.category_id)
+      : undefined;
+
+    const rawLinks = row.product_locations ?? [];
+    const locations: ICatalogProductLocation[] = rawLinks
+      .map((link) =>
+        Array.isArray(link.location) ? link.location[0] : link.location
+      )
+      .filter((loc): loc is ICatalogProductLocation => Boolean(loc?.id))
+      .sort(
+        (a, b) => a.name.localeCompare(b.name, 'ru') || a.id.localeCompare(b.id)
+      );
+
+    return {
+      id: row.id,
+      name: row.name,
+      unit: row.unit,
+      price: row.price,
+      brandName: brandObj?.name ?? null,
+      categoryPath: categoryNode
+        ? buildCategoryPath(categoryNode, categoryById)
+        : null,
+      locations,
+    };
+  });
+
+  return {
+    data: items,
+    count: productsResult.count ?? items.length,
+    page: actualPage,
+    error: null,
+  };
+}

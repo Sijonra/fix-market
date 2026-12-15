@@ -3,6 +3,4 @@ export const UUID_REGEX =
 
 export const PRODUCT_PRICE_REGEX = /^(?:\d{1,7}|\d{1,7}\.\d{1,2})$/;
 
-export function escapeIlikePattern(value: string): string {
-  return value.replace(/[\\%_*]/g, '\\$&');
-}
+export const DIGITS_ONLY_REGEX = /^\d+$/;
