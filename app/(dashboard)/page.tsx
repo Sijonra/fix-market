@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CatalogPagination from '@/app/(dashboard)/CatalogPagination';
 import CatalogProductCard from '@/app/(dashboard)/CatalogProductCard';
 import ErrorFallback from '@/components/shared/ErrorFallback';
 import { Button } from '@/components/ui/button';
@@ -6,6 +7,9 @@ import { Input } from '@/components/ui/input';
 import {
   CATALOG_PAGE_SIZE,
   CATALOG_SEARCH_MAX_LENGTH,
+  CATALOG_SORT_LABELS,
+  CATALOG_SORT_VALUES,
+  DEFAULT_CATALOG_SORT,
 } from '@/lib/constants/catalog';
 import { buildCatalogHref } from '@/lib/helpers/buildCatalogHref';
 import { parseCatalogSearchParams } from '@/lib/helpers/parseCatalogSearchParams';
@@ -19,7 +23,7 @@ export default async function CatalogDashboardPage({
   searchParams,
 }: ICatalogDashboardPage) {
   const resolvedSearchParams = await searchParams;
-  const { q, page } = parseCatalogSearchParams(resolvedSearchParams);
+  const { filters, page } = parseCatalogSearchParams(resolvedSearchParams);
 
   const {
     data: products,
@@ -27,7 +31,7 @@ export default async function CatalogDashboardPage({
     page: currentPage,
     error,
   } = await getCatalogProducts({
-    q,
+    filters,
     page,
   });
 
@@ -40,10 +44,6 @@ export default async function CatalogDashboardPage({
   const items = products ?? [];
   const totalCount = count ?? 0;
   const totalPages = Math.max(1, Math.ceil(totalCount / CATALOG_PAGE_SIZE));
-  const hasPrev = currentPage > 1;
-  const hasNext = currentPage < totalPages;
-  const prevHref = buildCatalogHref({ q, page: currentPage - 1 });
-  const nextHref = buildCatalogHref({ q, page: currentPage + 1 });
 
   return (
     <div className="w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
@@ -58,8 +58,11 @@ export default async function CatalogDashboardPage({
 
       <form
         method="get"
-        className="mb-6 flex flex-col gap-2.5 sm:flex-row sm:items-center"
+        className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-center"
       >
+        {filters.sort !== DEFAULT_CATALOG_SORT && (
+          <input type="hidden" name="sort" value={filters.sort} />
+        )}
         <label htmlFor="catalog-search" className="sr-only">
           Поиск товаров по названию
         </label>
@@ -67,7 +70,7 @@ export default async function CatalogDashboardPage({
           id="catalog-search"
           name="q"
           type="search"
-          defaultValue={q}
+          defaultValue={filters.q}
           maxLength={CATALOG_SEARCH_MAX_LENGTH}
           placeholder="Например, смеситель haiba"
           className="h-11 flex-1 text-base"
@@ -77,6 +80,29 @@ export default async function CatalogDashboardPage({
         </Button>
       </form>
 
+      <div
+        role="group"
+        aria-label="Сортировка каталога"
+        className="mb-6 flex flex-wrap gap-2"
+      >
+        {CATALOG_SORT_VALUES.map((option) => {
+          const isActive = filters.sort === option;
+          const href = buildCatalogHref({ ...filters, sort: option }, 1);
+
+          return (
+            <Button
+              key={option}
+              variant={isActive ? 'default' : 'outline'}
+              className="min-h-11 px-3.5 text-sm sm:min-h-9"
+              render={<Link href={href} aria-pressed={isActive} />}
+              nativeButton={false}
+            >
+              {CATALOG_SORT_LABELS[option]}
+            </Button>
+          );
+        })}
+      </div>
+
       {items.length > 0 ? (
         <>
           <ul className="flex flex-col gap-3">
@@ -85,49 +111,16 @@ export default async function CatalogDashboardPage({
             ))}
           </ul>
 
-          {totalPages > 1 && (
-            <nav
-              aria-label="Навигация по страницам каталога"
-              className="mt-6 flex items-center justify-between gap-3"
-            >
-              {hasPrev ? (
-                <Button
-                  variant="outline"
-                  render={<Link href={prevHref} />}
-                  nativeButton={false}
-                >
-                  Назад
-                </Button>
-              ) : (
-                <Button variant="outline" disabled aria-disabled="true">
-                  Назад
-                </Button>
-              )}
-
-              <span className="text-sm text-muted-foreground tabular-nums">
-                Страница {currentPage} из {totalPages}
-              </span>
-
-              {hasNext ? (
-                <Button
-                  variant="outline"
-                  render={<Link href={nextHref} />}
-                  nativeButton={false}
-                >
-                  Вперёд
-                </Button>
-              ) : (
-                <Button variant="outline" disabled aria-disabled="true">
-                  Вперёд
-                </Button>
-              )}
-            </nav>
-          )}
+          <CatalogPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            filters={filters}
+          />
         </>
       ) : (
         <div className="rounded-xl border bg-card p-8 text-center text-muted-foreground">
-          {q
-            ? `По запросу «${q}» ничего не найдено`
+          {filters.q
+            ? `По запросу «${filters.q}» ничего не найдено`
             : 'Активных товаров пока нет'}
         </div>
       )}

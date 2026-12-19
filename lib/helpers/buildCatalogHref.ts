@@ -1,16 +1,26 @@
-export function buildCatalogHref(options: {
-  q?: string;
-  page?: number;
-}): string {
+import {
+  type ICatalogFilters,
+  DEFAULT_CATALOG_FILTERS,
+  DEFAULT_CATALOG_SORT,
+} from '@/lib/constants/catalog';
+
+export function buildCatalogHref(
+  filters: ICatalogFilters = DEFAULT_CATALOG_FILTERS,
+  page = 1
+): string {
   const params = new URLSearchParams();
-  const cleanQ = options.q?.trim() ?? '';
+  const cleanQ = filters.q.trim();
 
   if (cleanQ) {
     params.set('q', cleanQ);
   }
 
-  if (options.page && options.page > 1) {
-    params.set('page', String(options.page));
+  if (filters.sort !== DEFAULT_CATALOG_SORT) {
+    params.set('sort', filters.sort);
+  }
+
+  if (page > 1) {
+    params.set('page', String(page));
   }
 
   const query = params.toString();

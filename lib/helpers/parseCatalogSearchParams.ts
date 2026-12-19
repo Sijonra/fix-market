@@ -1,18 +1,20 @@
 import {
-  CATALOG_MAX_PAGE,
+  type ICatalogFilters,
   CATALOG_SEARCH_MAX_LENGTH,
+  DEFAULT_CATALOG_SORT,
+  isCatalogSort,
   MAX_PAGE_DIGITS,
 } from '@/lib/constants/catalog';
-import { DIGITS_ONLY_REGEX } from '@/lib/helpers/regex';
+import { DIGITS_ONLY_REGEX } from './regex';
 
-export interface IParsedCatalogSearchParams {
-  q: string;
+export interface ParsedCatalogSearchParams {
+  filters: ICatalogFilters;
   page: number;
 }
 
 export function parseCatalogSearchParams(
   rawSearchParams: Record<string, string | string[] | undefined>
-): IParsedCatalogSearchParams {
+): ParsedCatalogSearchParams {
   const rawQ = rawSearchParams.q;
   const q =
     typeof rawQ === 'string'
@@ -30,9 +32,20 @@ export function parseCatalogSearchParams(
   ) {
     const parsed = Number(rawPage);
     if (Number.isSafeInteger(parsed) && parsed >= 1) {
-      page = Math.min(parsed, CATALOG_MAX_PAGE);
+      page = parsed;
     }
   }
 
-  return { q, page };
+  const rawSort = rawSearchParams.sort;
+  const sort = isCatalogSort(rawSort) ? rawSort : DEFAULT_CATALOG_SORT;
+
+  const filters: ICatalogFilters = {
+    q,
+    categoryId: null,
+    brandId: null,
+    locationId: null,
+    sort,
+  };
+
+  return { filters, page };
 }

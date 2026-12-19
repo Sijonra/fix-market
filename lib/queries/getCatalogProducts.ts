@@ -1,14 +1,19 @@
 import {
+  type ICatalogFilters,
   CATALOG_MAX_PAGE,
   CATALOG_PAGE_SIZE,
   CATALOG_SEARCH_MAX_LENGTH,
   CATALOG_SEARCH_MAX_WORDS,
+  CATALOG_SORT_ORDERS,
+  DEFAULT_CATALOG_FILTERS,
+  DEFAULT_CATALOG_SORT,
+  isCatalogSort,
 } from '@/lib/constants/catalog';
 import type { ProductUnit } from '@/lib/constants/productUnits';
 import { buildCategoryPath } from '@/lib/helpers/buildCategoryPath';
-import { createClient } from '@/lib/supabase/server';
 import { escapeIlikePattern } from '@/lib/helpers/escapeIlikePattern';
-import { PostgrestError } from '@supabase/supabase-js';
+import { createClient } from '@/lib/supabase/server';
+import type { PostgrestError } from '@supabase/supabase-js';
 
 export interface ICatalogProductLocation {
   id: string;
@@ -26,7 +31,7 @@ export interface ICatalogProductItem {
 }
 
 export interface IGetCatalogProductsParams {
-  q?: string;
+  filters?: ICatalogFilters;
   page?: number;
 }
 
@@ -62,7 +67,11 @@ export async function getCatalogProducts(
   params: IGetCatalogProductsParams = {}
 ): Promise<IGetCatalogProductsResult> {
   const supabase = await createClient();
-  const words = extractSearchWords(params.q ?? '');
+  const filters = params.filters ?? DEFAULT_CATALOG_FILTERS;
+  const words = extractSearchWords(filters.q);
+  const sort = isCatalogSort(filters.sort)
+    ? filters.sort
+    : DEFAULT_CATALOG_SORT;
 
   const buildProductsQuery = (targetPage: number) => {
     const from = (targetPage - 1) * CATALOG_PAGE_SIZE;
@@ -96,10 +105,11 @@ export async function getCatalogProducts(
       query = query.ilike('name', `%${escaped}%`);
     }
 
-    return query
-      .order('name', { ascending: true })
-      .order('id', { ascending: true })
-      .range(from, to);
+    for (const rule of CATALOG_SORT_ORDERS[sort]) {
+      query = query.order(rule.column, { ascending: rule.ascending });
+    }
+
+    return query.range(from, to);
   };
 
   const initialPage = normalizePage(params.page);
