@@ -11,7 +11,6 @@ import { getProductCategoryOptions } from '@/lib/queries/getProductCategoryOptio
 import { getProductLocationsById } from '@/lib/queries/getProductLocationsById';
 import { searchAvailableProductLocations } from '@/lib/queries/searchAvailableProductLocations';
 import ProductLocationsManager from '@/app/(dashboard)/products/ProductLocationsManager';
-import { LOCATION_SEARCH_MAX_LENGTH } from '@/lib/constants/products';
 
 interface IEditProductPage {
   params: Promise<{ id: string }>;
