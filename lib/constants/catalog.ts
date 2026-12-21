@@ -60,3 +60,12 @@ export const CATALOG_SORT_ORDERS: Record<
     { column: 'id', ascending: true },
   ],
 };
+
+export const CATALOG_PARAM_NAMES = {
+  q: 'q',
+  category: 'category',
+  brand: 'brand',
+  location: 'location',
+  sort: 'sort',
+  page: 'page',
+} as const;

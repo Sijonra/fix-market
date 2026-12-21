@@ -1,27 +1,38 @@
 import {
-  type ICatalogFilters,
+  CATALOG_PARAM_NAMES,
   CATALOG_SEARCH_MAX_LENGTH,
+  type ICatalogFilters,
   DEFAULT_CATALOG_SORT,
   isCatalogSort,
-  MAX_PAGE_DIGITS,
 } from '@/lib/constants/catalog';
-import { DIGITS_ONLY_REGEX } from './regex';
+import { parseUuidParam } from '@/lib/helpers/parseUuidParam';
 
-export interface ParsedCatalogSearchParams {
+export interface IParsedCatalogSearchParams {
   filters: ICatalogFilters;
   page: number;
 }
 
+const DIGITS_ONLY_REGEX = /^\d+$/;
+const MAX_PAGE_DIGITS = 6;
+
 export function parseCatalogSearchParams(
   rawSearchParams: Record<string, string | string[] | undefined>
-): ParsedCatalogSearchParams {
-  const rawQ = rawSearchParams.q;
+): IParsedCatalogSearchParams {
+  const rawQ = rawSearchParams[CATALOG_PARAM_NAMES.q];
   const q =
     typeof rawQ === 'string'
       ? rawQ.trim().slice(0, CATALOG_SEARCH_MAX_LENGTH)
       : '';
 
-  const rawPage = rawSearchParams.page;
+  const categoryId = parseUuidParam(
+    rawSearchParams[CATALOG_PARAM_NAMES.category]
+  );
+  const brandId = parseUuidParam(rawSearchParams[CATALOG_PARAM_NAMES.brand]);
+  const locationId = parseUuidParam(
+    rawSearchParams[CATALOG_PARAM_NAMES.location]
+  );
+
+  const rawPage = rawSearchParams[CATALOG_PARAM_NAMES.page];
   let page = 1;
 
   if (
@@ -36,14 +47,14 @@ export function parseCatalogSearchParams(
     }
   }
 
-  const rawSort = rawSearchParams.sort;
+  const rawSort = rawSearchParams[CATALOG_PARAM_NAMES.sort];
   const sort = isCatalogSort(rawSort) ? rawSort : DEFAULT_CATALOG_SORT;
 
   const filters: ICatalogFilters = {
     q,
-    categoryId: null,
-    brandId: null,
-    locationId: null,
+    categoryId,
+    brandId,
+    locationId,
     sort,
   };
 

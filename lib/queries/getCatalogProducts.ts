@@ -11,6 +11,7 @@ import {
 } from '@/lib/constants/catalog';
 import type { ProductUnit } from '@/lib/constants/productUnits';
 import { buildCategoryPath } from '@/lib/helpers/buildCategoryPath';
+import { collectCategoryAndDescendantIds } from '@/lib/helpers/collectCategoryAndDescendantIds';
 import { escapeIlikePattern } from '@/lib/helpers/escapeIlikePattern';
 import { createClient } from '@/lib/supabase/server';
 import type { PostgrestError } from '@supabase/supabase-js';
@@ -73,6 +74,33 @@ export async function getCatalogProducts(
     ? filters.sort
     : DEFAULT_CATALOG_SORT;
 
+  const initialPage = normalizePage(params.page);
+  let actualPage = initialPage;
+
+  const categoriesResult = await supabase
+    .from('categories')
+    .select('id, name, parent_id');
+
+  if (categoriesResult.error) {
+    console.error(
+      'Ошибка загрузки категорий для каталога:',
+      categoriesResult.error
+    );
+    return {
+      data: null,
+      count: null,
+      page: actualPage,
+      error: categoriesResult.error,
+    };
+  }
+
+  const categoryNodes = categoriesResult.data ?? [];
+  const categoryById = new Map(categoryNodes.map((node) => [node.id, node]));
+  const categoryFilterIds = collectCategoryAndDescendantIds(
+    filters.categoryId,
+    categoryNodes
+  );
+
   const buildProductsQuery = (targetPage: number) => {
     const from = (targetPage - 1) * CATALOG_PAGE_SIZE;
     const to = from + CATALOG_PAGE_SIZE - 1;
@@ -100,6 +128,14 @@ export async function getCatalogProducts(
       )
       .eq('is_active', true);
 
+    if (filters.brandId) {
+      query = query.eq('brand_id', filters.brandId);
+    }
+
+    if (categoryFilterIds.length > 0) {
+      query = query.in('category_id', categoryFilterIds);
+    }
+
     for (const word of words) {
       const escaped = escapeIlikePattern(word);
       query = query.ilike('name', `%${escaped}%`);
@@ -112,15 +148,7 @@ export async function getCatalogProducts(
     return query.range(from, to);
   };
 
-  const initialPage = normalizePage(params.page);
-  let actualPage = initialPage;
-
-  const categoriesPromise = supabase
-    .from('categories')
-    .select('id, name, parent_id');
-
   let productsResult = await buildProductsQuery(initialPage);
-  const categoriesResult = await categoriesPromise;
 
   if (productsResult.error?.code === 'PGRST103' && initialPage > 1) {
     actualPage = 1;
@@ -136,22 +164,6 @@ export async function getCatalogProducts(
       error: productsResult.error,
     };
   }
-
-  if (categoriesResult.error) {
-    console.error(
-      'Ошибка загрузки категорий для каталога:',
-      categoriesResult.error
-    );
-    return {
-      data: null,
-      count: null,
-      page: actualPage,
-      error: categoriesResult.error,
-    };
-  }
-
-  const categoryNodes = categoriesResult.data ?? [];
-  const categoryById = new Map(categoryNodes.map((node) => [node.id, node]));
 
   const rows = productsResult.data ?? [];
 
