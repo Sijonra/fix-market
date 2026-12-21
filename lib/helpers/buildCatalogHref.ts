@@ -24,9 +24,9 @@ export function buildCatalogHref(
     params.set(CATALOG_PARAM_NAMES.brand, filters.brandId);
   }
 
-  if (filters.locationId) {
-    params.set(CATALOG_PARAM_NAMES.location, filters.locationId);
-  }
+  // if (filters.locationId) {
+  //   params.set(CATALOG_PARAM_NAMES.location, filters.locationId);
+  // }
 
   if (filters.sort !== DEFAULT_CATALOG_SORT) {
     params.set(CATALOG_PARAM_NAMES.sort, filters.sort);

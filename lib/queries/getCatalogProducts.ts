@@ -25,7 +25,7 @@ export interface ICatalogProductItem {
   id: string;
   name: string;
   unit: ProductUnit;
-  price: number | string;
+  price: number;
   brandName: string | null;
   categoryPath: string | null;
   locations: ICatalogProductLocation[];
@@ -101,6 +101,15 @@ export async function getCatalogProducts(
     categoryNodes
   );
 
+  if (filters.categoryId && categoryFilterIds.length === 0) {
+    return {
+      data: [],
+      count: 0,
+      page: initialPage,
+      error: null,
+    };
+  }
+
   const buildProductsQuery = (targetPage: number) => {
     const from = (targetPage - 1) * CATALOG_PAGE_SIZE;
     const to = from + CATALOG_PAGE_SIZE - 1;
@@ -168,16 +177,12 @@ export async function getCatalogProducts(
   const rows = productsResult.data ?? [];
 
   const items: ICatalogProductItem[] = rows.map((row) => {
-    const brandObj = Array.isArray(row.brand) ? row.brand[0] : row.brand;
     const categoryNode = row.category_id
       ? categoryById.get(row.category_id)
       : undefined;
 
-    const rawLinks = row.product_locations ?? [];
-    const locations: ICatalogProductLocation[] = rawLinks
-      .map((link) =>
-        Array.isArray(link.location) ? link.location[0] : link.location
-      )
+    const locations: ICatalogProductLocation[] = row.product_locations
+      .map((link) => link.location)
       .filter((loc): loc is ICatalogProductLocation => Boolean(loc?.id))
       .sort(
         (a, b) => a.name.localeCompare(b.name, 'ru') || a.id.localeCompare(b.id)
@@ -188,7 +193,7 @@ export async function getCatalogProducts(
       name: row.name,
       unit: row.unit,
       price: row.price,
-      brandName: brandObj?.name ?? null,
+      brandName: row.brand?.name ?? null,
       categoryPath: categoryNode
         ? buildCategoryPath(categoryNode, categoryById)
         : null,

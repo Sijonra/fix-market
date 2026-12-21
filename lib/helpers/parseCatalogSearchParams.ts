@@ -28,9 +28,9 @@ export function parseCatalogSearchParams(
     rawSearchParams[CATALOG_PARAM_NAMES.category]
   );
   const brandId = parseUuidParam(rawSearchParams[CATALOG_PARAM_NAMES.brand]);
-  const locationId = parseUuidParam(
-    rawSearchParams[CATALOG_PARAM_NAMES.location]
-  );
+  // TODO const locationId = parseUuidParam(
+  //   rawSearchParams[CATALOG_PARAM_NAMES.location]
+  // );
 
   const rawPage = rawSearchParams[CATALOG_PARAM_NAMES.page];
   let page = 1;
@@ -54,7 +54,7 @@ export function parseCatalogSearchParams(
     q,
     categoryId,
     brandId,
-    locationId,
+    // TODO locationId,
     sort,
   };
 

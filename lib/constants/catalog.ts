@@ -1,4 +1,4 @@
-export const CATALOG_PAGE_SIZE = 5;
+export const CATALOG_PAGE_SIZE = 20;
 export const CATALOG_SEARCH_MAX_LENGTH = 100;
 export const CATALOG_SEARCH_MAX_WORDS = 8;
 export const MAX_PAGE_DIGITS = 6;
@@ -18,7 +18,7 @@ export interface ICatalogFilters {
   q: string;
   categoryId: string | null;
   brandId: string | null;
-  locationId: string | null;
+  // TODO locationId: string | null;
   sort: CatalogSort;
 }
 
@@ -26,7 +26,7 @@ export const DEFAULT_CATALOG_FILTERS: ICatalogFilters = {
   q: '',
   categoryId: null,
   brandId: null,
-  locationId: null,
+  // TODO locationId: null,
   sort: DEFAULT_CATALOG_SORT,
 };
 
@@ -65,7 +65,7 @@ export const CATALOG_PARAM_NAMES = {
   q: 'q',
   category: 'category',
   brand: 'brand',
-  location: 'location',
+  // TODO location: 'location',
   sort: 'sort',
   page: 'page',
 } as const;

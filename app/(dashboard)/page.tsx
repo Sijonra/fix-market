@@ -60,7 +60,7 @@ export default async function CatalogDashboardPage({
   const totalPages = Math.max(1, Math.ceil(totalCount / CATALOG_PAGE_SIZE));
 
   const hasActiveFilters = Boolean(
-    filters.q || filters.categoryId || filters.brandId || filters.locationId
+    filters.q || filters.categoryId || filters.brandId
   );
   const resetHref = buildCatalogHref(DEFAULT_CATALOG_FILTERS, 1);
 
@@ -84,9 +84,12 @@ export default async function CatalogDashboardPage({
           />
         )}
 
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <label htmlFor="catalog-search" className="sr-only">
-            Поиск товаров по названию
+        <div className="flex flex-col gap-1">
+          <label
+            htmlFor="catalog-search"
+            className="text-xs font-medium text-muted-foreground"
+          >
+            Поиск по названию
           </label>
           <Input
             id="catalog-search"
@@ -95,11 +98,8 @@ export default async function CatalogDashboardPage({
             defaultValue={filters.q}
             maxLength={CATALOG_SEARCH_MAX_LENGTH}
             placeholder="Например, смеситель haiba"
-            className="h-11 flex-1 text-base"
+            className="h-11 text-base"
           />
-          <Button type="submit" className="h-11 px-6">
-            Найти
-          </Button>
         </div>
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -123,6 +123,11 @@ export default async function CatalogDashboardPage({
                 </option>
               ))}
             </select>
+            {brandOptionsResult.error && (
+              <p className="text-xs text-destructive">
+                Не удалось загрузить список брендов
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col gap-1">
@@ -145,7 +150,18 @@ export default async function CatalogDashboardPage({
                 </option>
               ))}
             </select>
+            {categoryOptionsResult.error && (
+              <p className="text-xs text-destructive">
+                Не удалось загрузить список категорий
+              </p>
+            )}
           </div>
+        </div>
+
+        <div className="flex justify-end">
+          <Button type="submit" className="h-11 w-full px-6 sm:w-auto">
+            Применить
+          </Button>
         </div>
       </form>
 
@@ -163,7 +179,12 @@ export default async function CatalogDashboardPage({
               key={option}
               variant={isActive ? 'default' : 'outline'}
               className="min-h-11 px-3.5 text-sm sm:min-h-9"
-              render={<Link href={href} aria-pressed={isActive} />}
+              render={
+                <Link
+                  href={href}
+                  aria-current={isActive ? 'true' : undefined}
+                />
+              }
               nativeButton={false}
             >
               {CATALOG_SORT_LABELS[option]}
