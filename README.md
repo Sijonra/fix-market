@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fix Market
 
-## Getting Started
+Внутреннее веб-приложение для семейного магазина хозяйственных товаров. Продавец вводит название товара и видит цену за единицу, бренд, категорию и все места хранения. Это помогает отвечать покупателям и знакомить новых сотрудников с ассортиментом.
 
-First, run the development server:
+## Что уже работает в коде
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Вход по email и паролю, профиль сотрудника и выход.
+- Каталог активных товаров с поиском по словам, фильтрами по бренду и дереву категорий, сортировкой и страницами.
+- Создание и редактирование товаров, категорий, брендов и локаций. Товар можно скрыть из каталога или привязать к нескольким местам.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Статус** — подготовка MVP. По сведениям владельца, в базе только тестовые данные. Учёт остатков и продаж запланирован на следующие версии. Для портфолио предусмотрена отдельная демонстрационная версия с изолированными данными.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Локальный запуск
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Стек проекта — Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/ui на Base UI и Supabase (PostgreSQL и Auth). Проверенное окружение разработки — Node.js 24.11.0 и pnpm 10.20.0.
 
-## Learn More
+1. Откройте корень репозитория и установите зависимости командой `pnpm install --frozen-lockfile`.
+2. Подготовьте доступ к тестовому проекту Supabase с настроенной схемой, RLS и учётной записью сотрудника с профилем. Для входа нужен email и пароль. Создание сотрудников предусмотрено через Supabase Dashboard.
+3. В корне проекта укажите в `.env.local` адрес проекта в `NEXT_PUBLIC_SUPABASE_URL` и его публикуемый ключ в `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Не используйте привилегированный ключ. Не добавляйте файл в Git.
+4. Выполните `pnpm dev`, откройте [localhost:3000](http://localhost:3000) и войдите в приложение.
 
-To learn more about Next.js, take a look at the following resources:
+**Важно.** Локальный сервер обращается к выбранному проекту Supabase. Изменения через формы сохраняются в его БД. Для чистой базы сначала изучите [зависимости миграций](docs/database.md). В текущей последовательности SQL есть ссылка на ещё не созданную таблицу.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Проверки
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Команда | Назначение |
+| --- | --- |
+| `pnpm exec tsc --noEmit --incremental false` | Проверка типов без записи инкрементального кэша |
+| `pnpm lint` | ESLint |
+| `pnpm exec prettier --check app components lib proxy.ts` | Проверка форматирования |
+| `pnpm build` | Production-сборка, может потребовать сеть для загрузки шрифтов |
+| `pnpm start` | Запуск готовой сборки |
 
-## Deploy on Vercel
+## Документация
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Архитектура приложения](docs/architecture.md)
+- [База данных и права доступа](docs/database.md)
+- [Принятые решения](docs/decisions.md)
+- [Состояние MVP, результаты аудита и дальнейшие задачи](docs/roadmap.md)
