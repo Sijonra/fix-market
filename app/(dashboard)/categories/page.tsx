@@ -29,31 +29,32 @@ export default async function CategoriesPage({ searchParams }: ICategoryPage) {
     );
   }
 
-  if (categories === null || categories.length === 0) {
-    return <div>Нет категорий</div>;
-  }
-
-  const categoriesRows = (
-    <>
-      {categories.map((category) => {
-        return (
-          <TableRow key={category.id}>
-            <TableCell>{category.name}</TableCell>
-            <TableCell>{category.parent?.name ?? '---'}</TableCell>
-            <TableCell>
-              <Button
-                render={<Link href={`/categories/${category.id}`}></Link>}
-                nativeButton={false}
-                variant="outline"
-                type="button"
-              >
-                Изменить
-              </Button>
-            </TableCell>
-          </TableRow>
-        );
-      })}
-    </>
+  const categoriesRows = categories?.length ? (
+    categories.map((category) => {
+      return (
+        <TableRow key={category.id}>
+          <TableCell>{category.name}</TableCell>
+          <TableCell>{category.parent?.name ?? '---'}</TableCell>
+          <TableCell>
+            <Button
+              render={<Link href={`/categories/${category.id}`}></Link>}
+              nativeButton={false}
+              variant="outline"
+              type="button"
+              aria-label={`Изменить категорию ${category.name}`}
+            >
+              Изменить
+            </Button>
+          </TableCell>
+        </TableRow>
+      );
+    })
+  ) : (
+    <TableRow>
+      <TableCell colSpan={3} className="h-24 text-center">
+        Нет категорий
+      </TableCell>
+    </TableRow>
   );
 
   return (
@@ -70,6 +71,7 @@ export default async function CategoriesPage({ searchParams }: ICategoryPage) {
           <TableRow>
             <TableHead>Название</TableHead>
             <TableHead>Родитель</TableHead>
+            <TableHead>Действия</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>{categoriesRows}</TableBody>
