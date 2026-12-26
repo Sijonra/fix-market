@@ -18,6 +18,8 @@ export const ERROR_MESSAGES = {
   missing_fields: 'Пожалуйста, заполните все поля.',
 
   // categories
+  category_tree_unavailable:
+    'Не удалось проверить дерево категорий. Попробуйте сохранить изменения позже.',
   invalid_name_length: `Название должно содержать от 1 до ${CATEGORY_NAME_MAX_LENGTH} символов.`,
   invalid_parent: 'Выбрана некорректная родительская категория.',
   duplicate_category:

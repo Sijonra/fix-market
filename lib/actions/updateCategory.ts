@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
+import { getParentCategoryOptions } from '@/lib/queries/getParentCategoryOptions';
 import { validateCategoryFormData } from '@/lib/validation/validateCategory';
 import { UUID_REGEX } from '@/lib/helpers/regex';
 import { redirectToError } from '@/lib/helpers/redirectToError';
@@ -22,8 +23,15 @@ export async function updateCategory(id: string, formData: FormData) {
 
   const { name, parent_id } = validation.data;
 
-  if (parent_id === id) {
-    redirectToError(editPath, 'invalid_parent');
+  if (parent_id) {
+    const { data: parents, error } = await getParentCategoryOptions(id);
+    if (error || !parents) {
+      redirectToError(editPath, 'category_tree_unavailable');
+    }
+
+    if (!parents.some((parent) => parent.id === parent_id.toLowerCase())) {
+      redirectToError(editPath, 'invalid_parent');
+    }
   }
 
   const supabase = await createClient();
