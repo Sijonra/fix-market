@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { UUID_REGEX } from '@/lib/helpers/regex';
 import { redirectToError } from '@/lib/helpers/redirectToError';
-import { validatedLocationData } from '@/lib/validation/validateLocations';
+import { validateBrandData } from '@/lib/validation/validateName';
 import { brandEditRoute, ROUTE_BRANDS } from '@/lib/constants/routes';
 
 export async function updateBrand(id: string, formData: FormData) {
@@ -15,7 +15,7 @@ export async function updateBrand(id: string, formData: FormData) {
 
   const editPath = brandEditRoute(id);
 
-  const validation = validatedLocationData(formData);
+  const validation = validateBrandData(formData);
   if (!validation.ok) {
     redirectToError(editPath, validation.error);
   }
