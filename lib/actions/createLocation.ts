@@ -4,11 +4,11 @@ import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { redirectToError } from '@/lib/helpers/redirectToError';
-import { validatedLocationData } from '../validation/validateLocations';
+import { validateLocationData } from '@/lib/validation/validateName';
 import { ROUTE_LOCATIONS } from '../constants/routes';
 
 export async function createLocation(formData: FormData) {
-  const validation = validatedLocationData(formData);
+  const validation = validateLocationData(formData);
   if (!validation.ok) {
     redirectToError(`${ROUTE_LOCATIONS}/new`, validation.error);
   }

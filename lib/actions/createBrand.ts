@@ -4,11 +4,11 @@ import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { redirectToError } from '@/lib/helpers/redirectToError';
-import { validatedLocationData } from '@/lib/validation/validateLocations';
+import { validateBrandData } from '@/lib/validation/validateName';
 import { ROUTE_BRANDS } from '@/lib/constants/routes';
 
 export async function createBrand(formData: FormData) {
-  const validation = validatedLocationData(formData);
+  const validation = validateBrandData(formData);
   if (!validation.ok) {
     redirectToError(`${ROUTE_BRANDS}/new`, validation.error);
   }

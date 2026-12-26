@@ -11,7 +11,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { NO_PARENT_VALUE } from '@/lib/constants/categories';
+import {
+  CATEGORY_NAME_MAX_LENGTH,
+  NO_PARENT_VALUE,
+} from '@/lib/constants/categories';
 
 interface ParentOption {
   id: string;
@@ -55,6 +58,7 @@ export default function CategoryForm({
           defaultValue={defaultName}
           placeholder="Например, Смесители"
           className="h-12 text-base sm:text-lg"
+          maxLength={CATEGORY_NAME_MAX_LENGTH}
           required
         />
       </div>

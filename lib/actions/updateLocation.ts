@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { UUID_REGEX } from '@/lib/helpers/regex';
 import { redirectToError } from '@/lib/helpers/redirectToError';
-import { validatedLocationData } from '@/lib/validation/validateLocations';
+import { validateLocationData } from '@/lib/validation/validateName';
 import { locationEditRoute, ROUTE_LOCATIONS } from '@/lib/constants/routes';
 
 export async function updateLocation(id: string, formData: FormData) {
@@ -15,7 +15,7 @@ export async function updateLocation(id: string, formData: FormData) {
 
   const editPath = locationEditRoute(id);
 
-  const validation = validatedLocationData(formData);
+  const validation = validateLocationData(formData);
   if (!validation.ok) {
     redirectToError(editPath, validation.error);
   }
