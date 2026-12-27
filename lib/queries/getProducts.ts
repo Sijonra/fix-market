@@ -21,7 +21,7 @@ export async function getProducts({
     let query = supabase
       .from('products')
       .select(
-        'id, name, unit, price, is_active, category:categories(name), brand:brands(name)',
+        'id, name, unit, price, is_active, sku, category_id, brand:brands(name)',
         { count: 'exact' }
       );
     if (search) query = query.or(search);
