@@ -47,8 +47,8 @@ export default function CatalogFilters({
           <Input
             type="search"
             name={CATALOG_PARAM_NAMES.q}
-            aria-label="Поиск по названию"
-            placeholder="Найти товар по названию"
+            aria-label="Поиск по названию или артикулу"
+            placeholder="Название или артикул"
             defaultValue={filters.q}
             maxLength={CATALOG_SEARCH_MAX_LENGTH}
             className="h-12 bg-card pl-10"

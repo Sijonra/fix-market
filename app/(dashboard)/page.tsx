@@ -110,7 +110,7 @@ export default async function CatalogDashboardPage({
           {hasActiveFilters && (
             <>
               <p className="text-body-md text-muted-foreground">
-                Проверьте название товара или измените фильтры.
+                Проверьте название или артикул либо измените фильтры.
               </p>
               <Button
                 variant="outline"

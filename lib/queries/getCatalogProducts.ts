@@ -2,8 +2,6 @@ import {
   type ICatalogFilters,
   CATALOG_MAX_PAGE,
   CATALOG_PAGE_SIZE,
-  CATALOG_SEARCH_MAX_LENGTH,
-  CATALOG_SEARCH_MAX_WORDS,
   CATALOG_SORT_ORDERS,
   DEFAULT_CATALOG_FILTERS,
   DEFAULT_CATALOG_SORT,
@@ -12,7 +10,7 @@ import {
 import type { ProductUnit } from '@/lib/constants/productUnits';
 import { buildCategoryPath } from '@/lib/helpers/buildCategoryPath';
 import { collectCategoryAndDescendantIds } from '@/lib/helpers/collectCategoryAndDescendantIds';
-import { escapeIlikePattern } from '@/lib/helpers/escapeIlikePattern';
+import { buildProductSearchFilter } from '@/lib/helpers/buildProductSearchFilter';
 import { createClient } from '@/lib/supabase/server';
 import type { PostgrestError } from '@supabase/supabase-js';
 
@@ -56,21 +54,12 @@ function normalizePage(rawPage: number | undefined): number {
   return Math.min(rawPage, CATALOG_MAX_PAGE);
 }
 
-function extractSearchWords(rawQ: string): string[] {
-  const cleanQ = rawQ.trim().slice(0, CATALOG_SEARCH_MAX_LENGTH);
-  if (!cleanQ) {
-    return [];
-  }
-
-  return cleanQ.split(/\s+/).filter(Boolean).slice(0, CATALOG_SEARCH_MAX_WORDS);
-}
-
 export async function getCatalogProducts(
   params: IGetCatalogProductsParams = {}
 ): Promise<IGetCatalogProductsResult> {
   const supabase = await createClient();
   const filters = params.filters ?? DEFAULT_CATALOG_FILTERS;
-  const words = extractSearchWords(filters.q);
+  const searchFilter = buildProductSearchFilter(filters.q);
   const sort = isCatalogSort(filters.sort)
     ? filters.sort
     : DEFAULT_CATALOG_SORT;
@@ -147,9 +136,8 @@ export async function getCatalogProducts(
       query = query.in('category_id', categoryFilterIds);
     }
 
-    for (const word of words) {
-      const escaped = escapeIlikePattern(word);
-      query = query.ilike('name', `%${escaped}%`);
+    if (searchFilter) {
+      query = query.or(searchFilter);
     }
 
     for (const rule of CATALOG_SORT_ORDERS[sort]) {
