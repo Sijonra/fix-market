@@ -1,3 +1,6 @@
+import { DirectorySearch } from '@/components/shared/DirectorySearch';
+import { LOCATION_NAME_MAX_LENGTH } from '@/lib/constants/locations';
+import { ROUTE_LOCATIONS } from '@/lib/constants/routes';
 import { ErrorBanner } from '@/components/shared/ErrorBanner';
 import ErrorFallback from '@/components/shared/ErrorFallback';
 import { Button } from '@/components/ui/button';
@@ -14,14 +17,18 @@ import { getLocations } from '@/lib/queries/getLocations';
 import Link from 'next/link';
 
 interface ILocationsPage {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string | string[]; q?: string | string[] }>;
 }
 
 export default async function LocationsPage({ searchParams }: ILocationsPage) {
-  const { error: errorCode } = await searchParams;
-  const { data: locations, error: locationsError } = await getLocations();
+  const { error: errorCode, q } = await searchParams;
+  const query =
+    typeof q === 'string' ? q.trim().slice(0, LOCATION_NAME_MAX_LENGTH) : '';
+  const { data: locations, error: locationsError } = await getLocations(query);
 
-  const errorMessage = getErrorMessage(errorCode);
+  const errorMessage = getErrorMessage(
+    typeof errorCode === 'string' ? errorCode : undefined
+  );
 
   if (locationsError) {
     return (
@@ -35,6 +42,7 @@ export default async function LocationsPage({ searchParams }: ILocationsPage) {
         return (
           <TableRow key={location.id}>
             <TableCell>{location.name}</TableCell>
+            <TableCell>{location.productCount}</TableCell>
             <TableCell>
               <Button
                 render={<Link href={`/locations/${location.id}`}></Link>}
@@ -51,8 +59,8 @@ export default async function LocationsPage({ searchParams }: ILocationsPage) {
       })
     ) : (
       <TableRow>
-        <TableCell colSpan={2} className="h-24 text-center">
-          Нет локаций
+        <TableCell colSpan={3} className="h-24 text-center">
+          {query ? 'Ничего не найдено' : 'Нет локаций'}
         </TableCell>
       </TableRow>
     );
@@ -66,10 +74,16 @@ export default async function LocationsPage({ searchParams }: ILocationsPage) {
         Добавить новую локацию
       </Button>
       <ErrorBanner message={errorMessage} />
+      <DirectorySearch
+        query={query}
+        href={ROUTE_LOCATIONS}
+        maxLength={LOCATION_NAME_MAX_LENGTH}
+      />
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Название</TableHead>
+            <TableHead>Товаров</TableHead>
             <TableHead>Действия</TableHead>
           </TableRow>
         </TableHeader>

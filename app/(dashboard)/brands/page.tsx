@@ -1,3 +1,6 @@
+import { DirectorySearch } from '@/components/shared/DirectorySearch';
+import { BRAND_NAME_MAX_LENGTH } from '@/lib/constants/brands';
+import { ROUTE_BRANDS } from '@/lib/constants/routes';
 import { ErrorBanner } from '@/components/shared/ErrorBanner';
 import ErrorFallback from '@/components/shared/ErrorFallback';
 import { Button } from '@/components/ui/button';
@@ -14,14 +17,18 @@ import { getBrands } from '@/lib/queries/getBrands';
 import Link from 'next/link';
 
 interface IBrandsPage {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string | string[]; q?: string | string[] }>;
 }
 
 export default async function BrandsPage({ searchParams }: IBrandsPage) {
-  const { error: errorCode } = await searchParams;
-  const { data: brands, error: brandError } = await getBrands();
+  const { error: errorCode, q } = await searchParams;
+  const query =
+    typeof q === 'string' ? q.trim().slice(0, BRAND_NAME_MAX_LENGTH) : '';
+  const { data: brands, error: brandError } = await getBrands(query);
 
-  const errorMessage = getErrorMessage(errorCode);
+  const errorMessage = getErrorMessage(
+    typeof errorCode === 'string' ? errorCode : undefined
+  );
 
   if (brandError) {
     return (
@@ -35,6 +42,7 @@ export default async function BrandsPage({ searchParams }: IBrandsPage) {
         return (
           <TableRow key={brand.id}>
             <TableCell>{brand.name}</TableCell>
+            <TableCell>{brand.productCount}</TableCell>
             <TableCell>
               <Button
                 render={<Link href={`/brands/${brand.id}`}></Link>}
@@ -51,8 +59,8 @@ export default async function BrandsPage({ searchParams }: IBrandsPage) {
       })
     ) : (
       <TableRow>
-        <TableCell colSpan={2} className="h-24 text-center">
-          Нет брендов
+        <TableCell colSpan={3} className="h-24 text-center">
+          {query ? 'Ничего не найдено' : 'Нет брендов'}
         </TableCell>
       </TableRow>
     );
@@ -63,10 +71,16 @@ export default async function BrandsPage({ searchParams }: IBrandsPage) {
         Добавить новый бренд
       </Button>
       <ErrorBanner message={errorMessage} />
+      <DirectorySearch
+        query={query}
+        href={ROUTE_BRANDS}
+        maxLength={BRAND_NAME_MAX_LENGTH}
+      />
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Название</TableHead>
+            <TableHead>Товаров</TableHead>
             <TableHead>Действия</TableHead>
           </TableRow>
         </TableHeader>

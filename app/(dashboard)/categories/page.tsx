@@ -1,3 +1,6 @@
+import { DirectorySearch } from '@/components/shared/DirectorySearch';
+import { CATEGORY_NAME_MAX_LENGTH } from '@/lib/constants/categories';
+import { ROUTE_CATEGORIES } from '@/lib/constants/routes';
 import { ErrorBanner } from '@/components/shared/ErrorBanner';
 import ErrorFallback from '@/components/shared/ErrorFallback';
 import { Button } from '@/components/ui/button';
@@ -14,14 +17,19 @@ import { getCategories } from '@/lib/queries/getCategories';
 import Link from 'next/link';
 
 interface ICategoryPage {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string | string[]; q?: string | string[] }>;
 }
 
 export default async function CategoriesPage({ searchParams }: ICategoryPage) {
-  const { error: errorCode } = await searchParams;
-  const { data: categories, error: categoriesError } = await getCategories();
+  const { error: errorCode, q } = await searchParams;
+  const query =
+    typeof q === 'string' ? q.trim().slice(0, CATEGORY_NAME_MAX_LENGTH) : '';
+  const { data: categories, error: categoriesError } =
+    await getCategories(query);
 
-  const errorMessage = getErrorMessage(errorCode);
+  const errorMessage = getErrorMessage(
+    typeof errorCode === 'string' ? errorCode : undefined
+  );
 
   if (categoriesError) {
     return (
@@ -34,7 +42,8 @@ export default async function CategoriesPage({ searchParams }: ICategoryPage) {
       return (
         <TableRow key={category.id}>
           <TableCell>{category.name}</TableCell>
-          <TableCell>{category.parent?.name ?? '---'}</TableCell>
+          <TableCell>{category.parentName ?? '---'}</TableCell>
+          <TableCell>{category.productCount}</TableCell>
           <TableCell>
             <Button
               render={<Link href={`/categories/${category.id}`}></Link>}
@@ -51,8 +60,8 @@ export default async function CategoriesPage({ searchParams }: ICategoryPage) {
     })
   ) : (
     <TableRow>
-      <TableCell colSpan={3} className="h-24 text-center">
-        Нет категорий
+      <TableCell colSpan={4} className="h-24 text-center">
+        {query ? 'Ничего не найдено' : 'Нет категорий'}
       </TableCell>
     </TableRow>
   );
@@ -66,11 +75,17 @@ export default async function CategoriesPage({ searchParams }: ICategoryPage) {
         Добавить новую категорию
       </Button>
       <ErrorBanner message={errorMessage} />
+      <DirectorySearch
+        query={query}
+        href={ROUTE_CATEGORIES}
+        maxLength={CATEGORY_NAME_MAX_LENGTH}
+      />
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Название</TableHead>
             <TableHead>Родитель</TableHead>
+            <TableHead>Товаров</TableHead>
             <TableHead>Действия</TableHead>
           </TableRow>
         </TableHeader>
