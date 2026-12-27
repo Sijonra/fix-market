@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактирование товара — Fix Market (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6a0d7b8b34c8f9b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#18181B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#09090B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#09090B',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F4F4F5',
+        'light-surface-container-high': '#E4E4E7',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-destructive': '#DC2626',
+        'light-on-destructive': '#FFFFFF',
+        'light-destructive-container': '#FEF2F2',
+        'light-on-destructive-container': '#991B1B',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#27272A',
+        'dark-on-secondary': '#FAFAFA',
+        'dark-background': '#09090B',
+        'dark-on-background': '#FAFAFA',
+        'dark-surface': '#111113',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-destructive': '#F87171',
+        'dark-on-destructive': '#450A0A',
+        'dark-destructive-container': '#7F1D1D',
+        'dark-on-destructive-container': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Commissioner"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Contextual Mobile Header -->
+  <header class="sticky top-0 z-20 h-14 bg-light-surface border-b border-light-outline-variant px-4 flex items-center justify-between">
+    <a href="#products" class="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg text-light-on-surface">
+      <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+      <span>Назад</span>
+    </a>
+    <span class="font-headline text-title-md text-light-on-surface">Редактирование</span>
+    <button type="button" aria-label="Удалить товар" class="inline-flex items-center justify-center w-11 h-11 rounded text-light-destructive hover:bg-light-destructive-container">
+      <i data-lucide="trash-2" class="w-5 h-5" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <main class="flex-1 p-4 pb-10 flex flex-col gap-5">
+    <!-- Form -->
+    <form class="bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col gap-4" onsubmit="event.preventDefault();">
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">Название товара</span>
+        <input type="text" value="Смеситель для кухни Grohe Start" class="w-full min-h-[44px] px-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-body-md">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">Артикул (SKU)</span>
+        <input type="text" value="GR-31138" class="w-full min-h-[44px] px-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-mono text-body-md">
+      </label>
+
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface">Цена (₽)</span>
+          <input type="number" value="5490" class="w-full min-h-[44px] px-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-body-md tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface">Единица</span>
+          <select class="w-full min-h-[44px] px-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-body-md">
+            <option selected>шт</option>
+            <option>м</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="flex items-center gap-3 min-h-[44px]">
+        <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary">
+        <span class="font-body text-body-md text-light-on-surface">Активен в каталоге</span>
+      </label>
+
+      <button type="submit" class="w-full inline-flex items-center justify-center min-h-[44px] px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+        Сохранить изменения
+      </button>
+    </form>
+
+    <!-- Block: Локации товара -->
+    <section class="bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col gap-3.5">
+      <h2 class="font-headline text-headline-md text-light-on-surface">Локации товара</h2>
+
+      <!-- Linked locations -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-lg bg-light-primary-container border border-light-outline-variant">
+          <div class="flex items-center gap-2 text-light-on-primary-container">
+            <i data-lucide="map-pin" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Стеллаж 3, секция B</span>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-light-surface text-light-destructive border border-light-outline-variant font-label text-label-sm">
+            Убрать
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty state example -->
+      <div class="p-3 rounded-lg bg-light-surface-container border border-light-outline-variant flex items-center gap-2 text-light-on-surface-variant">
+        <i data-lucide="map-pin-off" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-body-sm">Если убрать все локации: «Место не указано»</span>
+      </div>
+
+      <!-- Search & Add -->
+      <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-2.5">
+        <div class="relative flex items-center">
+          <span class="absolute left-3 text-light-outline pointer-events-none" aria-hidden="true">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </span>
+          <input type="search" value="Стеллаж" placeholder="Найти локацию..." class="w-full min-h-[44px] pl-9 pr-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-body-md">
+        </div>
+
+        <div class="border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+          <div class="flex items-center justify-between px-3 py-2">
+            <span class="font-body text-body-md text-light-on-surface">Стеллаж 3, секция A</span>
+            <button type="button" class="inline-flex items-center gap-1 min-h-[44px] px-3 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-sm">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Добавить</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between px-3 py-2">
+            <span class="font-body text-body-md text-light-on-surface">Стеллаж 4, полка 1</span>
+            <button type="button" class="inline-flex items-center gap-1 min-h-[44px] px-3 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-sm">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Добавить</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>
