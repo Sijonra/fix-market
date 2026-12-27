@@ -1,6 +1,6 @@
 export const ROUTE_LOCATIONS = '/locations';
 export const ROUTE_CATEGORIES = '/categories';
-export const ROUTE_CATALOG = '/catalog';
+export const ROUTE_CATALOG = '/';
 export const ROUTE_BRANDS = '/brands';
 export const ROUTE_PRODUCTS = '/products';
 
