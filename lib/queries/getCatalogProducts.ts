@@ -26,6 +26,7 @@ export interface ICatalogProductItem {
   name: string;
   unit: ProductUnit;
   price: number;
+  sku: string | null;
   brandName: string | null;
   categoryPath: string | null;
   locations: ICatalogProductLocation[];
@@ -122,6 +123,7 @@ export async function getCatalogProducts(
         name,
         unit,
         price,
+        sku,
         category_id,
         brand:brands (
           name
@@ -193,6 +195,7 @@ export async function getCatalogProducts(
       name: row.name,
       unit: row.unit,
       price: row.price,
+      sku: row.sku,
       brandName: row.brand?.name ?? null,
       categoryPath: categoryNode
         ? buildCategoryPath(categoryNode, categoryById)
