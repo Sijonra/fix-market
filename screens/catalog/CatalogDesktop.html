@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Fix Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6a0d7b8b34c8f9b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#18181B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#09090B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#09090B',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F4F4F5',
+        'light-surface-container-high': '#E4E4E7',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-destructive': '#DC2626',
+        'light-on-destructive': '#FFFFFF',
+        'light-destructive-container': '#FEF2F2',
+        'light-on-destructive-container': '#991B1B',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#27272A',
+        'dark-on-secondary': '#FAFAFA',
+        'dark-background': '#09090B',
+        'dark-on-background': '#FAFAFA',
+        'dark-surface': '#111113',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-destructive': '#F87171',
+        'dark-on-destructive': '#450A0A',
+        'dark-destructive-container': '#7F1D1D',
+        'dark-on-destructive-container': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Commissioner"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen flex">
+
+  <!-- Desktop Sidebar (App Shell) -->
+  <aside class="hidden lg:flex w-60 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-screen flex-col justify-between">
+    <div class="flex flex-col gap-6 p-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 px-2">
+        <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="wrench" class="w-4 h-4" aria-hidden="true"></i>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Fix Market</span>
+      </div>
+
+      <!-- Primary Nav (5 active sections) -->
+      <nav aria-label="Основная навигация" class="flex flex-col gap-1">
+        <a href="#catalog" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+          <i data-lucide="search" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Каталог</span>
+        </a>
+        <a href="#products" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Товары</span>
+        </a>
+        <a href="#categories" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="folder-tree" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Категории</span>
+        </a>
+        <a href="#locations" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="map-pin" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Локации</span>
+        </a>
+        <a href="#brands" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="tag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Бренды</span>
+        </a>
+      </nav>
+
+      <!-- Future Sections (scalable from 5 to 9) -->
+      <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-1">
+        <span class="px-3 pb-1 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Следующий этап</span>
+        <div class="flex items-center justify-between min-h-[40px] px-3 py-1.5 rounded text-light-on-surface-variant">
+          <div class="flex items-center gap-3">
+            <i data-lucide="boxes" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Остатки и приёмка</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between min-h-[40px] px-3 py-1.5 rounded text-light-on-surface-variant">
+          <div class="flex items-center gap-3">
+            <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">История движения</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between min-h-[40px] px-3 py-1.5 rounded text-light-on-surface-variant">
+          <div class="flex items-center gap-3">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Пользователи</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-light-outline-variant">
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Торговый зал · Смена 1</p>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    <header class="h-14 bg-light-surface border-b border-light-outline-variant px-6 flex items-center justify-between shrink-0">
+      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Быстрый поиск товара и места на полке</span>
+      <div class="flex items-center gap-3">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Анна Смирнова</span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Продавец</span>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Выйти</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 max-w-6xl w-full mx-auto flex flex-col gap-6">
+      <!-- Title & State Preview Switcher -->
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Каталог товаров</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Найдите товар по названию, бренду или артикулу и посмотрите стеллаж</p>
+        </div>
+        <div class="flex items-center gap-1 p-1 rounded-lg bg-light-surface border border-light-outline-variant" role="tablist" aria-label="Состояния каталога">
+          <button type="button" onclick="setCatalogState(&#39;list&#39;)" id="tab-list" class="min-h-[36px] px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Товары (6)</button>
+          <button type="button" onclick="setCatalogState(&#39;not-found&#39;)" id="tab-not-found" class="min-h-[36px] px-3 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">Ничего не найдено</button>
+          <button type="button" onclick="setCatalogState(&#39;empty&#39;)" id="tab-empty" class="min-h-[36px] px-3 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">Пустой</button>
+        </div>
+      </div>
+
+      <!-- Search + Filters Bar -->
+      <section class="bg-light-surface border border-light-outline-variant rounded-lg p-4 grid grid-cols-12 gap-3 items-end">
+        <label class="col-span-5 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Поиск</span>
+          <div class="relative flex items-center">
+            <span class="absolute left-3 text-light-outline pointer-events-none" aria-hidden="true">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="catalog-search" type="search" placeholder="Например: смеситель, эмаль, Bosch..." class="w-full min-h-[44px] pl-9 pr-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <label class="col-span-2 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Бренд</span>
+          <select class="w-full min-h-[44px] px-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option>Все бренды</option>
+            <option>Grohe</option>
+            <option>Bosch</option>
+            <option>Makita</option>
+            <option>Текс</option>
+          </select>
+        </label>
+
+        <label class="col-span-3 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Категория</span>
+          <select class="w-full min-h-[44px] px-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option>Все категории</option>
+            <option>Сантехника › Смесители</option>
+            <option>Краски › Для дерева</option>
+            <option>Инструмент › Электроинструмент</option>
+          </select>
+        </label>
+
+        <label class="col-span-2 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Сортировка</span>
+          <select class="w-full min-h-[44px] px-3 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option>По названию</option>
+            <option>Сначала дешевле</option>
+            <option>Сначала дороже</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- State 1: Product Cards Grid -->
+      <div id="state-list" class="flex flex-col gap-6">
+        <div class="grid grid-cols-3 gap-4 items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Смеситель для кухни Grohe Start</h2>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Grohe · Сантехника › Смесители</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  Стеллаж 3, секция B
+                </span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">5 490 ₽ / шт</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">GR-31138</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Эмаль ПФ-115 белая 1,9 кг</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Текс · Краски › Для дерева</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  Стеллаж 1, полка 2
+                </span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">640 ₽ / шт</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">TX-11519</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Шуруповёрт Bosch GSR 120-LI</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Bosch · Инструмент › Электроинструмент</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  Витрина А, ячейка 4
+                </span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">7 890 ₽ / шт</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">BS-120LI</span>
+            </div>
+          </article>
+
+          <!-- Card 4 (No location) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Перфоратор Makita HR2470</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Makita · Инструмент › Электроинструмент</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="map-pin-off" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  Место не указано
+                </span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">14 200 ₽ / шт</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MK-2470</span>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Лента малярная 48 мм × 50 м</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3M · Расходники › Скотч и плёнка</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  Стеллаж 2, секция A
+                </span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">320 ₽ / шт</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">3M-4850</span>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Лампочка LED E27 12Вт 4000К</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Gauss · Электрика › Освещение</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  Стеллаж 5, полка 1
+                </span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">185 ₽ / шт</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">GS-1240</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Пагинация" class="flex items-center justify-between pt-2">
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Показано 1–6 из 48 товаров</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" disabled class="inline-flex items-center justify-center min-h-[44px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm opacity-50 pointer-events-none">Назад</button>
+            <button type="button" aria-current="page" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">1</button>
+            <button type="button" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-sm tabular-nums">2</button>
+            <button type="button" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-sm tabular-nums">3</button>
+            <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-sm">Вперёд</button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- State 2: Nothing Found -->
+      <section id="state-not-found" hidden class="bg-light-surface border border-light-outline-variant rounded-lg p-12 flex flex-col items-center text-center gap-4">
+        <div class="w-12 h-12 rounded-lg bg-light-surface-container text-light-on-surface-variant flex items-center justify-center">
+          <i data-lucide="search-x" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col gap-1 max-w-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ничего не найдено</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">По вашему запросу и выбранным фильтрам товары не найдены.</p>
+        </div>
+        <button type="button" onclick="setCatalogState(&#39;list&#39;)" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container">
+          <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Сбросить фильтры</span>
+        </button>
+      </section>
+
+      <!-- State 3: Empty Catalog -->
+      <section id="state-empty" hidden class="bg-light-surface border border-light-outline-variant rounded-lg p-12 flex flex-col items-center text-center gap-4">
+        <div class="w-12 h-12 rounded-lg bg-light-surface-container text-light-on-surface-variant flex items-center justify-center">
+          <i data-lucide="package-open" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col gap-1 max-w-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">В каталоге пока нет товаров</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Добавьте первый товар в разделе «Товары», чтобы он появился в поиске для продавцов.</p>
+        </div>
+        <a href="#products" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Добавить товар</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function setCatalogState(state) {
+      document.getElementById('state-list').hidden = state !== 'list';
+      document.getElementById('state-not-found').hidden = state !== 'not-found';
+      document.getElementById('state-empty').hidden = state !== 'empty';
+      ['list', 'not-found', 'empty'].forEach(s => {
+        const btn = document.getElementById('tab-' + s);
+        if (s === state) {
+          btn.className = 'min-h-[36px] px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm';
+        } else {
+          btn.className = 'min-h-[36px] px-3 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

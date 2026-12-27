@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Справочники (Категории, Локации, Бренды) — Fix Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6a0d7b8b34c8f9b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#18181B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#09090B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#09090B',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F4F4F5',
+        'light-surface-container-high': '#E4E4E7',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-destructive': '#DC2626',
+        'light-on-destructive': '#FFFFFF',
+        'light-destructive-container': '#FEF2F2',
+        'light-on-destructive-container': '#991B1B',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#27272A',
+        'dark-on-secondary': '#FAFAFA',
+        'dark-background': '#09090B',
+        'dark-on-background': '#FAFAFA',
+        'dark-surface': '#111113',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-destructive': '#F87171',
+        'dark-on-destructive': '#450A0A',
+        'dark-destructive-container': '#7F1D1D',
+        'dark-on-destructive-container': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Commissioner"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen flex">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden lg:flex w-60 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-screen flex-col justify-between">
+    <div class="flex flex-col gap-6 p-4">
+      <div class="flex items-center gap-2.5 px-2">
+        <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="wrench" class="w-4 h-4" aria-hidden="true"></i>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface">Fix Market</span>
+      </div>
+
+      <nav aria-label="Основная навигация" class="flex flex-col gap-1">
+        <a href="#catalog" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+          <i data-lucide="search" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Каталог</span>
+        </a>
+        <a href="#products" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+          <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Товары</span>
+        </a>
+        <a href="#categories" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+          <i data-lucide="folder-tree" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Категории</span>
+        </a>
+        <a href="#locations" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+          <i data-lucide="map-pin" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Локации</span>
+        </a>
+        <a href="#brands" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+          <i data-lucide="tag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Бренды</span>
+        </a>
+      </nav>
+
+      <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-1">
+        <span class="px-3 pb-1 font-label text-label-sm text-light-on-surface-variant">Следующий этап</span>
+        <div class="flex items-center gap-3 min-h-[40px] px-3 py-1.5 text-light-on-surface-variant">
+          <i data-lucide="boxes" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm">Остатки и приёмка</span>
+        </div>
+        <div class="flex items-center gap-3 min-h-[40px] px-3 py-1.5 text-light-on-surface-variant">
+          <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm">История движения</span>
+        </div>
+        <div class="flex items-center gap-3 min-h-[40px] px-3 py-1.5 text-light-on-surface-variant">
+          <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm">Пользователи</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-light-outline-variant">
+      <p class="font-body text-body-sm text-light-on-surface-variant">Торговый зал · Смена 1</p>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-14 bg-light-surface border-b border-light-outline-variant px-6 flex items-center justify-between shrink-0">
+      <span class="font-body text-body-sm text-light-on-surface-variant">Справочники магазина</span>
+      <div class="flex items-center gap-3">
+        <span class="font-label text-label-lg text-light-on-surface">Анна Смирнова</span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">Продавец</span>
+        <button type="button" class="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">
+          <i data-lucide="log-out" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Выйти</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 max-w-6xl w-full mx-auto flex flex-col gap-5">
+      <!-- Switcher Tabs -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-1 p-1 rounded-lg bg-light-surface border border-light-outline-variant" role="tablist">
+          <button type="button" onclick="showDir(&#39;categories&#39;)" id="dir-tab-categories" class="min-h-[40px] px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Категории</button>
+          <button type="button" onclick="showDir(&#39;locations&#39;)" id="dir-tab-locations" class="min-h-[40px] px-4 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">Локации</button>
+          <button type="button" onclick="showDir(&#39;brands&#39;)" id="dir-tab-brands" class="min-h-[40px] px-4 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">Бренды</button>
+        </div>
+
+        <button type="button" id="dir-add-btn" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="dir-add-label">Добавить категорию</span>
+        </button>
+      </div>
+
+      <!-- Categories Table -->
+      <section id="dir-categories" class="bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden">
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Категория</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Родительская категория</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Товаров</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right">Действия</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Сантехника</td>
+              <td class="px-4 py-3 font-body text-body-sm text-light-outline">—</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">14</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Смесители</td>
+              <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Сантехника</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">6</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Для дерева</td>
+              <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Краски</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">9</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Locations Table -->
+      <section id="dir-locations" hidden class="bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden">
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Название локации</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Привязано товаров</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right">Действия</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Стеллаж 3, секция B</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">12</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Стеллаж 1, полка 2</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">8</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Витрина А, ячейка 4</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">5</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Brands Table -->
+      <section id="dir-brands" hidden class="bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden">
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Бренд</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Товаров в каталоге</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right">Действия</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Grohe</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">7</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Bosch</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">11</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Текс</td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">15</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Изменить</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const labels = { categories: 'Добавить категорию', locations: 'Добавить локацию', brands: 'Добавить бренд' };
+    function showDir(dir) {
+      ['categories', 'locations', 'brands'].forEach(d => {
+        document.getElementById('dir-' + d).hidden = d !== dir;
+        const tab = document.getElementById('dir-tab-' + d);
+        tab.className = d === dir
+          ? 'min-h-[40px] px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg'
+          : 'min-h-[40px] px-4 rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg';
+      });
+      document.getElementById('dir-add-label').textContent = labels[dir];
+    }
+  </script>
+
+
+</body></html>
