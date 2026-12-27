@@ -1,26 +1,22 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import {
-  type ICatalogFilters,
-  CATALOG_PAGE_SIZE,
-} from '@/lib/constants/catalog';
-import { buildCatalogHref } from '@/lib/helpers/buildCatalogHref';
+import { CATALOG_PAGE_SIZE } from '@/lib/constants/catalog';
 
-interface ICatalogPagination {
+interface IProductPagination {
   currentPage: number;
   totalPages: number;
   totalCount: number;
   itemCount: number;
-  filters: ICatalogFilters;
+  baseHref: string;
 }
 
-export default function CatalogPagination({
+export default function ProductPagination({
   currentPage,
   totalPages,
   totalCount,
   itemCount,
-  filters,
-}: ICatalogPagination) {
+  baseHref,
+}: IProductPagination) {
   const firstItem = (currentPage - 1) * CATALOG_PAGE_SIZE + 1;
   const lastItem = firstItem + itemCount - 1;
   const firstPage = Math.max(1, Math.min(currentPage - 1, totalPages - 2));
@@ -31,7 +27,7 @@ export default function CatalogPagination({
 
   return (
     <nav
-      aria-label="Навигация по страницам каталога"
+      aria-label="Навигация по страницам товаров"
       className="mt-5 flex flex-wrap items-center justify-between gap-2"
     >
       <span className="hidden text-body-sm text-muted-foreground tabular-nums md:block">
@@ -41,7 +37,7 @@ export default function CatalogPagination({
         <div className="flex w-full items-center justify-between gap-1.5 md:w-auto">
           <PageButton
             page={currentPage - 1}
-            filters={filters}
+            baseHref={baseHref}
             disabled={currentPage === 1}
           >
             Назад
@@ -54,7 +50,7 @@ export default function CatalogPagination({
               <PageButton
                 key={page}
                 page={page}
-                filters={filters}
+                baseHref={baseHref}
                 current={page === currentPage}
               >
                 {page}
@@ -63,7 +59,7 @@ export default function CatalogPagination({
           </div>
           <PageButton
             page={currentPage + 1}
-            filters={filters}
+            baseHref={baseHref}
             disabled={currentPage === totalPages}
           >
             Вперёд
@@ -76,7 +72,7 @@ export default function CatalogPagination({
 
 interface IPageButton {
   page: number;
-  filters: ICatalogFilters;
+  baseHref: string;
   disabled?: boolean;
   current?: boolean;
   children: React.ReactNode;
@@ -84,7 +80,7 @@ interface IPageButton {
 
 function PageButton({
   page,
-  filters,
+  baseHref,
   disabled,
   current,
   children,
@@ -99,16 +95,14 @@ function PageButton({
     );
   }
 
+  const separator = baseHref.includes('?') ? '&' : '?';
+  const href = page === 1 ? baseHref : baseHref + separator + 'page=' + page;
+
   return (
     <Button
       variant={current ? 'default' : 'outline'}
       className={className}
-      render={
-        <Link
-          href={buildCatalogHref(filters, page)}
-          aria-current={current ? 'page' : undefined}
-        />
-      }
+      render={<Link href={href} aria-current={current ? 'page' : undefined} />}
       nativeButton={false}
     >
       {children}

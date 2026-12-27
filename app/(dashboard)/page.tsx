@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import CatalogPagination from '@/app/(dashboard)/CatalogPagination';
+import ProductPagination from '@/components/shared/ProductPagination';
 import CatalogProductCard from '@/app/(dashboard)/CatalogProductCard';
 import ErrorFallback from '@/components/shared/ErrorFallback';
 import { Button } from '@/components/ui/button';
@@ -89,12 +89,12 @@ export default async function CatalogDashboardPage({
               <CatalogProductCard key={product.id} product={product} />
             ))}
           </ul>
-          <CatalogPagination
+          <ProductPagination
             currentPage={currentPage}
             totalPages={totalPages}
             totalCount={totalCount}
             itemCount={items.length}
-            filters={filters}
+            baseHref={buildCatalogHref(filters)}
           />
         </>
       ) : (
