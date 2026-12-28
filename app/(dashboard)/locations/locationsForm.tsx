@@ -1,50 +1,18 @@
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import {
+  DirectoryForm,
+  type IDirectoryFormProps,
+} from '@/components/shared/DirectoryForm';
+import { ROUTE_LOCATIONS } from '@/lib/constants/routes';
 import { LOCATION_NAME_MAX_LENGTH } from '@/lib/constants/locations';
 
-interface ILocationsForm {
-  action: (formData: FormData) => void | Promise<void>;
-  defaultName?: string;
-  submitButtonText?: string;
-}
-
-export default function LocationsForm({
-  action,
-  defaultName = '',
-  submitButtonText = 'Сохранить',
-}: ILocationsForm) {
+export default function LocationsForm(props: IDirectoryFormProps) {
   return (
-    <form action={action} className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="name" className="text-base sm:text-lg">
-          Название
-        </Label>
-        <Input
-          id="name"
-          name="name"
-          defaultValue={defaultName}
-          placeholder="Название локации"
-          className="h-12 text-base sm:text-lg"
-          maxLength={LOCATION_NAME_MAX_LENGTH}
-          required
-        />
-      </div>
-
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row">
-        <Button type="submit" className="h-12 px-8">
-          {submitButtonText}
-        </Button>
-        <Button
-          render={<Link href="/locations"></Link>}
-          nativeButton={false}
-          variant="outline"
-          type="button"
-        >
-          Отмена
-        </Button>
-      </div>
-    </form>
+    <DirectoryForm
+      {...props}
+      href={ROUTE_LOCATIONS}
+      label="Название локации"
+      placeholder="Например, Стеллаж 3, секция B"
+      maxLength={LOCATION_NAME_MAX_LENGTH}
+    />
   );
 }

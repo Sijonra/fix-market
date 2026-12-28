@@ -1,77 +1,32 @@
-import { ErrorBanner } from '@/components/shared/ErrorBanner';
-import ErrorFallback from '@/components/shared/ErrorFallback';
-import { Button } from '@/components/ui/button';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { DirectoryList } from '@/components/shared/DirectoryList';
+import { BRAND_NAME_MAX_LENGTH } from '@/lib/constants/brands';
+import { ROUTE_BRANDS } from '@/lib/constants/routes';
 import { getErrorMessage } from '@/lib/errors';
 import { getBrands } from '@/lib/queries/getBrands';
-import Link from 'next/link';
 
 interface IBrandsPage {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string | string[]; q?: string | string[] }>;
 }
 
 export default async function BrandsPage({ searchParams }: IBrandsPage) {
-  const { error: errorCode } = await searchParams;
-  const { data: brands, error: brandError } = await getBrands();
+  const { error: errorCode, q } = await searchParams;
+  const query =
+    typeof q === 'string' ? q.trim().slice(0, BRAND_NAME_MAX_LENGTH) : '';
+  const { data, error } = await getBrands(query);
 
-  const errorMessage = getErrorMessage(errorCode);
-
-  if (brandError) {
-    return (
-      <ErrorFallback errorMessage="Ошибка при попытке получить список брендов" />
-    );
-  }
-
-  const brandsRows =
-    brands?.length !== 0 && brands !== null ? (
-      brands.map((brand) => {
-        return (
-          <TableRow key={brand.id}>
-            <TableCell>{brand.name}</TableCell>
-            <TableCell>
-              <Button
-                render={<Link href={`/brands/${brand.id}`}></Link>}
-                nativeButton={false}
-                variant="outline"
-                type="button"
-                aria-label={`Изменить бренд ${brand.name}`}
-              >
-                Изменить
-              </Button>
-            </TableCell>
-          </TableRow>
-        );
-      })
-    ) : (
-      <TableRow>
-        <TableCell colSpan={2} className="h-24 text-center">
-          Нет брендов
-        </TableCell>
-      </TableRow>
-    );
+  const errorMessage = getErrorMessage(
+    typeof errorCode === 'string' ? errorCode : undefined
+  );
 
   return (
-    <div>
-      <Button render={<Link href={'/brands/new'}></Link>} nativeButton={false}>
-        Добавить новый бренд
-      </Button>
-      <ErrorBanner message={errorMessage} />
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Название</TableHead>
-            <TableHead>Действия</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>{brandsRows}</TableBody>
-      </Table>
-    </div>
+    <DirectoryList
+      title="Бренды"
+      entity="бренд"
+      href={ROUTE_BRANDS}
+      maxLength={BRAND_NAME_MAX_LENGTH}
+      query={query}
+      errorMessage={errorMessage}
+      entries={error ? null : data}
+    />
   );
 }

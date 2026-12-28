@@ -3,14 +3,17 @@
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { redirectToError } from '@/lib/helpers/redirectToError';
 import { ROUTE_PRODUCTS } from '@/lib/constants/routes';
+import type { TErrorCode } from '@/lib/errors';
 import { validateProductData } from '@/lib/validation/validateProduct';
 
-export async function createProduct(formData: FormData) {
+export async function createProduct(
+  _previousError: TErrorCode | null,
+  formData: FormData
+): Promise<TErrorCode> {
   const validation = validateProductData(formData);
   if (!validation.ok) {
-    redirectToError(`${ROUTE_PRODUCTS}/new`, validation.error);
+    return validation.error;
   }
 
   const { name, description, sku, categoryId, brandId, unit, price, isActive } =
@@ -33,16 +36,16 @@ export async function createProduct(formData: FormData) {
     console.error('Ошибка создания товара в БД:', error);
 
     if (error.code === '23505') {
-      redirectToError(`${ROUTE_PRODUCTS}/new`, 'duplicate_sku');
+      return 'duplicate_sku';
     }
     if (error.code === '23503') {
-      redirectToError(`${ROUTE_PRODUCTS}/new`, 'invalid_reference');
+      return 'invalid_reference';
     }
     if (error.code === '23514') {
-      redirectToError(`${ROUTE_PRODUCTS}/new`, 'invalid_product_data');
+      return 'invalid_product_data';
     }
 
-    redirectToError(`${ROUTE_PRODUCTS}/new`, 'database_error');
+    return 'database_error';
   }
 
   revalidatePath(ROUTE_PRODUCTS);

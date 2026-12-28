@@ -1,3 +1,7 @@
+import Link from 'next/link';
+import { ArrowLeft, Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ROUTE_PRODUCTS } from '@/lib/constants/routes';
 import { notFound } from 'next/navigation';
 import ProductForm from '@/app/(dashboard)/products/ProductForm';
 import { ErrorBanner } from '@/components/shared/ErrorBanner';
@@ -14,7 +18,10 @@ import ProductLocationsManager from '@/app/(dashboard)/products/ProductLocations
 
 interface IEditProductPage {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string; locationQuery?: string | string[] }>;
+  searchParams: Promise<{
+    error?: string | string[];
+    locationQuery?: string | string[];
+  }>;
 }
 
 export default async function EditProductPage({
@@ -62,44 +69,67 @@ export default async function EditProductPage({
     notFound();
   }
 
-  const errorMessage = getErrorMessage(errorCode);
+  const errorMessage = getErrorMessage(
+    typeof errorCode === 'string' ? errorCode : undefined
+  );
   const updateProductWithId = updateProduct.bind(null, id);
 
   const brandOptions = brands ?? [];
 
   return (
-    <div className="w-full max-w-5xl px-4 py-8 sm:px-6">
-      <h1 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-        Редактирование товара
-      </h1>
-
+    <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
+      <Link
+        href={ROUTE_PRODUCTS}
+        className="mb-3 inline-flex min-h-11 items-center gap-2 text-label-lg text-muted-foreground hover:text-primary"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        Назад к товарам
+      </Link>
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 [overflow-wrap:anywhere]">
+          <h1 className="text-display-sm-mobile lg:text-display-sm">
+            {product.name}
+          </h1>
+          {product.sku && (
+            <p className="mt-1 font-mono text-mono-sm text-muted-foreground">
+              {product.sku}
+            </p>
+          )}
+        </div>
+        <Button type="button" variant="destructive" className="h-11" disabled>
+          <Trash2 aria-hidden="true" />
+          Удалить товар
+        </Button>
+      </header>
       <ErrorBanner message={errorMessage} />
-      <div className="rounded-xl border bg-card p-5 sm:p-8">
-        <ProductForm
-          action={updateProductWithId}
-          categoryOptions={categories ?? []}
-          brandOptions={brandOptions}
-          submitButtonText="Сохранить изменения"
-          defaults={{
-            name: product.name,
-            description: product.description,
-            categoryId: product.category_id,
-            brandId: product.brand_id,
-            unit: product.unit,
-            price: product.price,
-            isActive: product.is_active,
-            sku: product.sku,
-          }}
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="min-w-0 rounded-lg border bg-card p-4 sm:p-6">
+          <ProductForm
+            action={updateProductWithId}
+            categoryOptions={categories ?? []}
+            brandOptions={brandOptions}
+            submitButtonText="Сохранить изменения"
+            defaults={{
+              name: product.name,
+              description: product.description,
+              categoryId: product.category_id,
+              brandId: product.brand_id,
+              unit: product.unit,
+              price: product.price,
+              isActive: product.is_active,
+              sku: product.sku,
+            }}
+          />
+        </div>
+        <ProductLocationsManager
+          productId={id}
+          searchQuery={searchQuery}
+          linkedLocations={linkedLocations ?? []}
+          availableLocations={availableLocations ?? []}
+          linkedError={!!linkedLocationsError}
+          searchError={!!availableLocationsError}
         />
       </div>
-      <ProductLocationsManager
-        productId={id}
-        searchQuery={searchQuery}
-        linkedLocations={linkedLocations ?? []}
-        availableLocations={availableLocations ?? []}
-        linkedError={!!linkedLocationsError}
-        searchError={!!availableLocationsError}
-      />
     </div>
   );
 }

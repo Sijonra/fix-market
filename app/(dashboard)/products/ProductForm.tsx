@@ -1,3 +1,8 @@
+'use client';
+
+import { useActionState, useState } from 'react';
+import { ErrorBanner } from '@/components/shared/ErrorBanner';
+import { getErrorMessage, type TErrorCode } from '@/lib/errors';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -43,7 +48,10 @@ export interface ProductFormDefaults {
 }
 
 interface IProductForm {
-  action: (formData: FormData) => void | Promise<void>;
+  action: (
+    previousError: TErrorCode | null,
+    formData: FormData
+  ) => Promise<TErrorCode>;
   categoryOptions: IProductCategoryOption[];
   brandOptions: SelectOption[];
   defaults?: ProductFormDefaults;
@@ -75,66 +83,92 @@ export default function ProductForm({
     label: PRODUCT_UNIT_LABELS[unit],
   }));
 
-  const defaultPrice =
-    defaults?.price !== undefined && defaults?.price !== null
-      ? String(defaults.price)
-      : '';
+  const [error, formAction, pending] = useActionState(action, null);
+  const [fields, setFields] = useState({
+    name: defaults?.name ?? '',
+    sku: defaults?.sku ?? '',
+    description: defaults?.description ?? '',
+    categoryId: defaults?.categoryId ?? '',
+    brandId: defaults?.brandId ?? NO_BRAND_VALUE,
+    price: String(defaults?.price ?? ''),
+    unit: defaults?.unit ?? PRODUCT_UNITS[0],
+    isActive: defaults?.isActive ?? true,
+  });
+
+  function changeField<K extends keyof typeof fields>(
+    key: K,
+    value: (typeof fields)[K]
+  ) {
+    setFields((current) => ({ ...current, [key]: value }));
+  }
 
   return (
-    <form action={action} className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="name" className="text-base sm:text-lg">
-          Название
+    <form action={formAction} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {error && (
+        <div className="sm:col-span-2">
+          <ErrorBanner message={getErrorMessage(error)} />
+        </div>
+      )}
+      <div className="flex min-w-0 flex-col gap-1.5 sm:col-span-2">
+        <Label htmlFor="name" className="text-label-lg">
+          Название товара
         </Label>
         <Input
           id="name"
           name="name"
-          defaultValue={defaults?.name ?? ''}
+          value={fields.name}
+          onChange={(event) => changeField('name', event.target.value)}
           placeholder="Например, Пластиковая труба"
-          className="h-12 text-base sm:text-lg"
+          className="min-h-11 w-full text-base md:text-body-md"
           maxLength={PRODUCT_NAME_MAX_LENGTH}
           required
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="sku" className="text-base sm:text-lg">
-          Артикул
+      <div className="flex min-w-0 flex-col gap-1.5 sm:col-span-2">
+        <Label htmlFor="sku" className="text-label-lg">
+          Артикул (SKU)
         </Label>
         <Input
           id="sku"
           name="sku"
-          defaultValue={defaults?.sku ?? ''}
+          value={fields.sku}
+          onChange={(event) => changeField('sku', event.target.value)}
           placeholder="Необязательно"
-          className="h-12 text-base sm:text-lg"
+          className="min-h-11 w-full text-base md:text-body-md"
           maxLength={PRODUCT_SKU_MAX_LENGTH}
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="description" className="text-base sm:text-lg">
+      <div className="flex min-w-0 flex-col gap-1.5 sm:col-span-2">
+        <Label htmlFor="description" className="text-label-lg">
           Описание
         </Label>
         <Textarea
           id="description"
           name="description"
-          defaultValue={defaults?.description ?? ''}
+          value={fields.description}
+          onChange={(event) => changeField('description', event.target.value)}
           placeholder="Необязательно"
-          className="min-h-24 text-base sm:text-lg"
+          className="min-h-24 text-base md:text-body-md"
           maxLength={PRODUCT_DESCRIPTION_MAX_LENGTH}
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="categoryId" className="text-base sm:text-lg">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <Label htmlFor="categoryId" className="text-label-lg">
           Категория
         </Label>
         <Select
           name="categoryId"
           items={categoryItems}
-          defaultValue={defaults?.categoryId ?? ''}
+          value={fields.categoryId}
+          onValueChange={(value) => changeField('categoryId', value ?? '')}
         >
-          <SelectTrigger id="categoryId" className="h-12 text-base sm:text-lg">
+          <SelectTrigger
+            id="categoryId"
+            className="min-h-11 w-full text-base md:text-body-md"
+          >
             <SelectValue placeholder="Выберите категорию" />
           </SelectTrigger>
           <SelectContent>
@@ -150,16 +184,20 @@ export default function ProductForm({
         </Select>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="brandId" className="text-base sm:text-lg">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <Label htmlFor="brandId" className="text-label-lg">
           Бренд
         </Label>
         <Select
           name="brandId"
           items={brandItems}
-          defaultValue={defaults?.brandId ?? NO_BRAND_VALUE}
+          value={fields.brandId}
+          onValueChange={(value) => changeField('brandId', value ?? '')}
         >
-          <SelectTrigger id="brandId" className="h-12 text-base sm:text-lg">
+          <SelectTrigger
+            id="brandId"
+            className="min-h-11 w-full text-base md:text-body-md"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -175,32 +213,39 @@ export default function ProductForm({
         </Select>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="price" className="text-base sm:text-lg">
-          Цена
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <Label htmlFor="price" className="text-label-lg">
+          Цена (₽)
         </Label>
         <Input
           id="price"
           name="price"
           type="text"
           inputMode="decimal"
-          defaultValue={defaultPrice}
+          value={fields.price}
+          onChange={(event) => changeField('price', event.target.value)}
           placeholder="Например, 1490.00"
-          className="h-12 text-base sm:text-lg"
+          className="min-h-11 w-full text-base md:text-body-md"
           required
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="unit" className="text-base sm:text-lg">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <Label htmlFor="unit" className="text-label-lg">
           Единица измерения
         </Label>
         <Select
           name="unit"
           items={unitItems}
-          defaultValue={defaults?.unit ?? PRODUCT_UNITS[0]}
+          value={fields.unit}
+          onValueChange={(value) => {
+            if (value) changeField('unit', value);
+          }}
         >
-          <SelectTrigger id="unit" className="h-12 text-base sm:text-lg">
+          <SelectTrigger
+            id="unit"
+            className="min-h-11 w-full text-base md:text-body-md"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -216,25 +261,35 @@ export default function ProductForm({
         </Select>
       </div>
 
-      <label className="flex items-center gap-3 text-base sm:text-lg">
+      <label className="flex min-h-11 items-center gap-3 text-label-lg sm:col-span-2">
         <input
           type="checkbox"
           name="isActive"
-          defaultChecked={defaults?.isActive ?? true}
-          className="h-4 w-4 rounded border-input"
+          checked={fields.isActive}
+          ref={(input) => {
+            // React сбрасывает форму после ответа действия, включая ошибки валидации.
+            if (input) input.defaultChecked = fields.isActive;
+          }}
+          onChange={(event) => changeField('isActive', event.target.checked)}
+          className="size-5 accent-primary"
         />
-        <span>Активен</span>
+        <span>Активен в каталоге</span>
       </label>
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row">
-        <Button type="submit" className="h-12 px-8">
-          {submitButtonText}
+      <div className="flex flex-col gap-3 border-t pt-4 sm:col-span-2 sm:flex-row-reverse">
+        <Button
+          type="submit"
+          disabled={pending}
+          aria-busy={pending}
+          className="h-11 px-5 text-label-lg"
+        >
+          {pending ? 'Сохраняем…' : submitButtonText}
         </Button>
         <Button
-          render={<Link href={ROUTE_PRODUCTS}></Link>}
+          render={<Link href={ROUTE_PRODUCTS} />}
           nativeButton={false}
           variant="outline"
-          type="button"
+          className="h-11 px-4 text-label-lg"
         >
           Отмена
         </Button>

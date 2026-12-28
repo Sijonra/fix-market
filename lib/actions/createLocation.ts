@@ -3,14 +3,17 @@
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { redirectToError } from '@/lib/helpers/redirectToError';
+import type { TErrorCode } from '@/lib/errors';
 import { validateLocationData } from '@/lib/validation/validateName';
 import { ROUTE_LOCATIONS } from '../constants/routes';
 
-export async function createLocation(formData: FormData) {
+export async function createLocation(
+  _previousError: TErrorCode | null,
+  formData: FormData
+): Promise<TErrorCode> {
   const validation = validateLocationData(formData);
   if (!validation.ok) {
-    redirectToError(`${ROUTE_LOCATIONS}/new`, validation.error);
+    return validation.error;
   }
 
   const { name } = validation.data;
@@ -25,13 +28,13 @@ export async function createLocation(formData: FormData) {
     console.error('Ошибка создания локации в БД:', error);
 
     if (error.code === '23505') {
-      redirectToError(`${ROUTE_LOCATIONS}/new`, 'duplicate_location');
+      return 'duplicate_location';
     }
     if (error.code === '23514') {
-      redirectToError(`${ROUTE_LOCATIONS}/new`, 'invalid_name_format');
+      return 'invalid_name_format';
     }
 
-    redirectToError(`${ROUTE_LOCATIONS}/new`, 'database_error');
+    return 'database_error';
   }
 
   revalidatePath(ROUTE_LOCATIONS);

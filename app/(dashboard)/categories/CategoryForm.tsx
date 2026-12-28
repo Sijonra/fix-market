@@ -1,6 +1,11 @@
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+'use client';
+
+import { useState } from 'react';
+import {
+  DirectoryForm,
+  type IDirectoryFormProps,
+} from '@/components/shared/DirectoryForm';
+import { ROUTE_CATEGORIES } from '@/lib/constants/routes';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -21,58 +26,47 @@ interface ParentOption {
   name: string;
 }
 
-interface ICategoryForm {
-  action: (formData: FormData) => void | Promise<void>;
-  defaultName?: string;
+interface ICategoryForm extends IDirectoryFormProps {
   defaultParentId?: string | null;
   parentOptions: ParentOption[];
-  submitButtonText?: string;
 }
 
 export default function CategoryForm({
-  action,
-  defaultName = '',
-  defaultParentId = null,
+  defaultParentId,
   parentOptions,
-  submitButtonText = 'Сохранить',
+  ...props
 }: ICategoryForm) {
+  const [parentId, setParentId] = useState(defaultParentId ?? NO_PARENT_VALUE);
   const selectItems = [
-    { value: NO_PARENT_VALUE, label: 'Нет, Верхний уровень' },
+    { value: NO_PARENT_VALUE, label: 'Без родительской категории' },
     ...parentOptions.map((category) => ({
       value: category.id,
       label: category.name,
     })),
   ];
 
-  const selectDefaultValue = defaultParentId ?? NO_PARENT_VALUE;
-
   return (
-    <form action={action} className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="name" className="text-base sm:text-lg">
-          Название
-        </Label>
-        <Input
-          id="name"
-          name="name"
-          defaultValue={defaultName}
-          placeholder="Например, Смесители"
-          className="h-12 text-base sm:text-lg"
-          maxLength={CATEGORY_NAME_MAX_LENGTH}
-          required
-        />
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="parentId" className="text-base sm:text-lg">
+    <DirectoryForm
+      {...props}
+      href={ROUTE_CATEGORIES}
+      label="Название категории"
+      placeholder="Например, Смесители"
+      maxLength={CATEGORY_NAME_MAX_LENGTH}
+    >
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="parentId" className="text-label-lg">
           Родительская категория
         </Label>
         <Select
           name="parentId"
           items={selectItems}
-          defaultValue={selectDefaultValue}
+          value={parentId}
+          onValueChange={(value) => setParentId(value ?? NO_PARENT_VALUE)}
         >
-          <SelectTrigger id="parentId" className="h-12 text-base sm:text-lg">
+          <SelectTrigger
+            id="parentId"
+            className="min-h-11 w-full text-base md:text-body-md"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -87,20 +81,6 @@ export default function CategoryForm({
           </SelectContent>
         </Select>
       </div>
-
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row">
-        <Button type="submit" className="h-12 px-8">
-          {submitButtonText}
-        </Button>
-        <Button
-          render={<Link href="/categories"></Link>}
-          nativeButton={false}
-          variant="outline"
-          type="button"
-        >
-          Отмена
-        </Button>
-      </div>
-    </form>
+    </DirectoryForm>
   );
 }

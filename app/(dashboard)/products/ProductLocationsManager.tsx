@@ -1,8 +1,12 @@
+'use client';
+
+import { useActionState, useState } from 'react';
+import { ErrorBanner } from '@/components/shared/ErrorBanner';
+import { manageProductLocations } from '@/lib/actions/manageProductLocations';
+import { getErrorMessage } from '@/lib/errors';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { addProductLocation } from '@/lib/actions/addProductLocation';
-import { removeProductLocation } from '@/lib/actions/removeProductLocation';
 import { MAX_LOCATION_RESULTS } from '@/lib/constants/locations';
 import { LOCATION_SEARCH_MAX_LENGTH } from '@/lib/constants/products';
 import type { IProductLocationItem } from '@/lib/queries/getProductLocationsById';
@@ -24,74 +28,83 @@ export default function ProductLocationsManager({
   linkedError = false,
   searchError = false,
 }: IProductLocationsManager) {
-  const isCappedByLimit = availableLocations.length === MAX_LOCATION_RESULTS;
+  const [query, setQuery] = useState(searchQuery);
+  const [state, formAction, pending] = useActionState(
+    manageProductLocations.bind(null, productId),
+    {
+      linked: linkedError ? null : linkedLocations,
+      available: searchError ? null : availableLocations,
+      error: null,
+    }
+  );
+  const linked = state.linked ?? [];
+  const available = state.available ?? [];
+  const isCappedByLimit = available.length === MAX_LOCATION_RESULTS;
 
   return (
-    <section
+    <form
+      action={formAction}
+      aria-busy={pending}
       aria-labelledby="product-locations-heading"
-      className="mt-8 flex flex-col gap-6 rounded-xl border bg-card p-5 sm:p-8"
+      className="flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-4 sm:p-6"
     >
+      {/* Enter в поле поиска должен отправлять поиск, даже если выше есть кнопка «Убрать». */}
+      <button type="submit" hidden disabled={pending} />
+      <ErrorBanner message={getErrorMessage(state.error ?? undefined)} />
       <div>
-        <h2
-          id="product-locations-heading"
-          className="text-xl font-semibold tracking-tight sm:text-2xl"
-        >
+        <h2 id="product-locations-heading" className="text-headline-md">
           Локации товара
         </h2>
+        <p className="mt-1 text-body-sm text-muted-foreground">
+          Где товар лежит в торговом зале и на складе
+        </p>
 
-        {linkedError ? (
+        {state.linked === null ? (
           <p
             role="alert"
-            className="mt-3 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:text-base"
+            className="mt-3 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-body-sm text-destructive"
           >
-            Не удалось загрузить привязанные локации. Попробуйте обновить
-            страницу.
+            Не удалось загрузить привязанные локации. Нажмите «Найти», чтобы
+            повторить запрос.
           </p>
-        ) : linkedLocations.length > 0 ? (
-          <>
-            <ul className="mt-4 divide-y rounded-lg border">
-              {linkedLocations.map((location) => {
-                const removeAction = removeProductLocation.bind(
-                  null,
-                  productId,
-                  location.id
-                );
+        ) : linked.length > 0 ? (
+          <ul className="mt-4 space-y-2">
+            {linked.map((location) => {
+              return (
+                <li
+                  key={location.id}
+                  className="flex items-center justify-between gap-2 rounded-lg border bg-accent p-3 text-accent-foreground"
+                >
+                  <span className="min-w-0 text-label-lg [overflow-wrap:anywhere]">
+                    {location.name}
+                  </span>
 
-                return (
-                  <li
-                    key={location.id}
-                    className="flex items-center justify-between gap-4 px-4 py-3"
+                  <Button
+                    type="submit"
+                    variant="outline"
+                    className="h-11 px-3 text-label-sm"
+                    name="remove"
+                    value={location.id}
+                    disabled={pending}
+                    aria-label={`Убрать локацию «${location.name}»`}
                   >
-                    <span className="text-base">{location.name}</span>
-                    <form action={removeAction}>
-                      <Button
-                        type="submit"
-                        variant="outline"
-                        size="sm"
-                        aria-label={`Убрать локацию «${location.name}»`}
-                      >
-                        Убрать
-                      </Button>
-                    </form>
-                  </li>
-                );
-              })}
-            </ul>
-          </>
+                    Убрать
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
         ) : (
-          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+          <p className="mt-3 text-body-sm text-muted-foreground">
             Место не указано
           </p>
         )}
       </div>
 
-      <div className="border-t pt-6">
-        <form
-          method="get"
-          className="flex flex-col gap-3 sm:flex-row sm:items-end"
-        >
-          <div className="flex flex-1 flex-col gap-2">
-            <Label htmlFor="location-query" className="text-base">
+      <div className="border-t pt-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <Label htmlFor="location-query" className="text-label-lg">
               Поиск локаций для добавления
             </Label>
             <Input
@@ -99,25 +112,31 @@ export default function ProductLocationsManager({
               name="locationQuery"
               type="search"
               maxLength={LOCATION_SEARCH_MAX_LENGTH}
-              defaultValue={searchQuery}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
               placeholder="Например, Склад №1"
               className="h-11 text-base"
             />
           </div>
-          <Button type="submit" variant="secondary" className="h-11 px-6">
-            Найти
+          <Button
+            type="submit"
+            disabled={pending}
+            variant="secondary"
+            className="h-11 px-6"
+          >
+            {pending ? 'Обновляем…' : 'Найти'}
           </Button>
-        </form>
+        </div>
 
         <div className="mt-4">
-          {searchError ? (
+          {state.available === null ? (
             <p
               role="alert"
-              className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:text-base"
+              className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-body-sm text-destructive"
             >
               Не удалось выполнить поиск локаций. Попробуйте ещё раз.
             </p>
-          ) : availableLocations.length > 0 ? (
+          ) : available.length > 0 ? (
             <>
               {isCappedByLimit && (
                 <p className="mb-2 text-xs text-muted-foreground sm:text-sm">
@@ -125,40 +144,38 @@ export default function ProductLocationsManager({
                 </p>
               )}
               <ul className="divide-y rounded-lg border">
-                {availableLocations.map((location) => {
-                  const addAction = addProductLocation.bind(
-                    null,
-                    productId,
-                    location.id
-                  );
-
+                {available.map((location) => {
                   return (
                     <li
                       key={location.id}
-                      className="flex items-center justify-between gap-4 px-4 py-3"
+                      className="flex items-center justify-between gap-2 rounded-lg border p-3"
                     >
-                      <span className="text-base">{location.name}</span>
-                      <form action={addAction}>
-                        <Button
-                          type="submit"
-                          size="sm"
-                          aria-label={`Добавить локацию «${location.name}»`}
-                        >
-                          Добавить
-                        </Button>
-                      </form>
+                      <span className="min-w-0 text-label-lg [overflow-wrap:anywhere]">
+                        {location.name}
+                      </span>
+
+                      <Button
+                        type="submit"
+                        className="h-11 px-3 text-label-sm"
+                        name="add"
+                        value={location.id}
+                        disabled={pending}
+                        aria-label={`Добавить локацию «${location.name}»`}
+                      >
+                        Добавить
+                      </Button>
                     </li>
                   );
                 })}
               </ul>
             </>
           ) : (
-            <p className="text-sm text-muted-foreground sm:text-base">
+            <p className="text-body-sm text-muted-foreground">
               Ничего не найдено
             </p>
           )}
         </div>
       </div>
-    </section>
+    </form>
   );
 }
