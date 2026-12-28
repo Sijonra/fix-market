@@ -4,20 +4,23 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { UUID_REGEX } from '@/lib/helpers/regex';
+import type { TErrorCode } from '@/lib/errors';
 import { redirectToError } from '@/lib/helpers/redirectToError';
 import { validateLocationData } from '@/lib/validation/validateName';
-import { locationEditRoute, ROUTE_LOCATIONS } from '@/lib/constants/routes';
+import { ROUTE_LOCATIONS } from '@/lib/constants/routes';
 
-export async function updateLocation(id: string, formData: FormData) {
+export async function updateLocation(
+  id: string,
+  _previousError: TErrorCode | null,
+  formData: FormData
+): Promise<TErrorCode> {
   if (!UUID_REGEX.test(id)) {
     redirectToError(ROUTE_LOCATIONS, 'invalid_location_id');
   }
 
-  const editPath = locationEditRoute(id);
-
   const validation = validateLocationData(formData);
   if (!validation.ok) {
-    redirectToError(editPath, validation.error);
+    return validation.error;
   }
 
   const { name } = validation.data;
@@ -37,14 +40,14 @@ export async function updateLocation(id: string, formData: FormData) {
     console.error('Ошибка обновления локации в БД:', error);
 
     if (error.code === '23505') {
-      redirectToError(editPath, 'duplicate_location');
+      return 'duplicate_location';
     }
 
     if (error.code === '23514') {
-      redirectToError(editPath, 'invalid_name_format');
+      return 'invalid_name_format';
     }
 
-    redirectToError(editPath, 'database_error');
+    return 'database_error';
   }
 
   if (!data) {

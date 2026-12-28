@@ -3,14 +3,17 @@
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { redirectToError } from '@/lib/helpers/redirectToError';
+import type { TErrorCode } from '@/lib/errors';
 import { validateBrandData } from '@/lib/validation/validateName';
 import { ROUTE_BRANDS } from '@/lib/constants/routes';
 
-export async function createBrand(formData: FormData) {
+export async function createBrand(
+  _previousError: TErrorCode | null,
+  formData: FormData
+): Promise<TErrorCode> {
   const validation = validateBrandData(formData);
   if (!validation.ok) {
-    redirectToError(`${ROUTE_BRANDS}/new`, validation.error);
+    return validation.error;
   }
 
   const { name } = validation.data;
@@ -25,13 +28,13 @@ export async function createBrand(formData: FormData) {
     console.error('Ошибка создания бренда в БД:', error);
 
     if (error.code === '23505') {
-      redirectToError(`${ROUTE_BRANDS}/new`, 'duplicate_brand');
+      return 'duplicate_brand';
     }
     if (error.code === '23514') {
-      redirectToError(`${ROUTE_BRANDS}/new`, 'invalid_name_format');
+      return 'invalid_name_format';
     }
 
-    redirectToError(`${ROUTE_BRANDS}/new`, 'database_error');
+    return 'database_error';
   }
 
   revalidatePath(ROUTE_BRANDS);

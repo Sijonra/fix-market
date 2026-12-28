@@ -3,14 +3,17 @@
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { redirectToError } from '@/lib/helpers/redirectToError';
+import type { TErrorCode } from '@/lib/errors';
 import { validateCategoryFormData } from '../validation/validateCategory';
 import { ROUTE_CATEGORIES } from '@/lib/constants/routes';
 
-export async function createCategory(formData: FormData) {
+export async function createCategory(
+  _previousError: TErrorCode | null,
+  formData: FormData
+): Promise<TErrorCode> {
   const validation = validateCategoryFormData(formData);
   if (!validation.ok) {
-    redirectToError(`${ROUTE_CATEGORIES}/new`, validation.error);
+    return validation.error;
   }
 
   const { name, parent_id } = validation.data;
@@ -26,16 +29,16 @@ export async function createCategory(formData: FormData) {
     console.error('Ошибка создания категории в БД:', error);
 
     if (error.code === '23505') {
-      redirectToError(`${ROUTE_CATEGORIES}/new`, 'duplicate_category');
+      return 'duplicate_category';
     }
     if (error.code === '23503') {
-      redirectToError(`${ROUTE_CATEGORIES}/new`, 'invalid_parent');
+      return 'invalid_parent';
     }
     if (error.code === '23514') {
-      redirectToError(`${ROUTE_CATEGORIES}/new`, 'invalid_name_format');
+      return 'invalid_name_format';
     }
 
-    redirectToError(`${ROUTE_CATEGORIES}/new`, 'database_error');
+    return 'database_error';
   }
 
   revalidatePath(ROUTE_CATEGORIES);
