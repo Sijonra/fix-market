@@ -28,6 +28,7 @@
 
 | Команда | Назначение |
 | --- | --- |
+| `pnpm test` | Модульные тесты Vitest в Node.js без подключения к Supabase |
 | `pnpm exec tsc --noEmit --incremental false` | Проверка типов без записи инкрементального кэша |
 | `pnpm lint` | ESLint |
 | `pnpm exec prettier --check app components lib proxy.ts` | Проверка форматирования |
