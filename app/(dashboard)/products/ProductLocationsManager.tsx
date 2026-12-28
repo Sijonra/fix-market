@@ -29,27 +29,27 @@ export default function ProductLocationsManager({
   return (
     <section
       aria-labelledby="product-locations-heading"
-      className="mt-8 flex flex-col gap-6 rounded-xl border bg-card p-5 sm:p-8"
+      className="flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-4 sm:p-6"
     >
       <div>
-        <h2
-          id="product-locations-heading"
-          className="text-xl font-semibold tracking-tight sm:text-2xl"
-        >
+        <h2 id="product-locations-heading" className="text-headline-md">
           Локации товара
         </h2>
+        <p className="mt-1 text-body-sm text-muted-foreground">
+          Где товар лежит в торговом зале и на складе
+        </p>
 
         {linkedError ? (
           <p
             role="alert"
-            className="mt-3 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:text-base"
+            className="mt-3 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-body-sm text-destructive"
           >
             Не удалось загрузить привязанные локации. Попробуйте обновить
             страницу.
           </p>
         ) : linkedLocations.length > 0 ? (
           <>
-            <ul className="mt-4 divide-y rounded-lg border">
+            <ul className="mt-4 space-y-2">
               {linkedLocations.map((location) => {
                 const removeAction = removeProductLocation.bind(
                   null,
@@ -60,14 +60,16 @@ export default function ProductLocationsManager({
                 return (
                   <li
                     key={location.id}
-                    className="flex items-center justify-between gap-4 px-4 py-3"
+                    className="flex items-center justify-between gap-2 rounded-lg border bg-accent p-3 text-accent-foreground"
                   >
-                    <span className="text-base">{location.name}</span>
+                    <span className="min-w-0 text-label-lg [overflow-wrap:anywhere]">
+                      {location.name}
+                    </span>
                     <form action={removeAction}>
                       <Button
                         type="submit"
                         variant="outline"
-                        size="sm"
+                        className="h-11 px-3 text-label-sm"
                         aria-label={`Убрать локацию «${location.name}»`}
                       >
                         Убрать
@@ -79,19 +81,19 @@ export default function ProductLocationsManager({
             </ul>
           </>
         ) : (
-          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+          <p className="mt-3 text-body-sm text-muted-foreground">
             Место не указано
           </p>
         )}
       </div>
 
-      <div className="border-t pt-6">
+      <div className="border-t pt-4">
         <form
           method="get"
           className="flex flex-col gap-3 sm:flex-row sm:items-end"
         >
-          <div className="flex flex-1 flex-col gap-2">
-            <Label htmlFor="location-query" className="text-base">
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <Label htmlFor="location-query" className="text-label-lg">
               Поиск локаций для добавления
             </Label>
             <Input
@@ -113,7 +115,7 @@ export default function ProductLocationsManager({
           {searchError ? (
             <p
               role="alert"
-              className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:text-base"
+              className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-body-sm text-destructive"
             >
               Не удалось выполнить поиск локаций. Попробуйте ещё раз.
             </p>
@@ -135,13 +137,15 @@ export default function ProductLocationsManager({
                   return (
                     <li
                       key={location.id}
-                      className="flex items-center justify-between gap-4 px-4 py-3"
+                      className="flex items-center justify-between gap-2 rounded-lg border p-3"
                     >
-                      <span className="text-base">{location.name}</span>
+                      <span className="min-w-0 text-label-lg [overflow-wrap:anywhere]">
+                        {location.name}
+                      </span>
                       <form action={addAction}>
                         <Button
                           type="submit"
-                          size="sm"
+                          className="h-11 px-3 text-label-sm"
                           aria-label={`Добавить локацию «${location.name}»`}
                         >
                           Добавить
@@ -153,7 +157,7 @@ export default function ProductLocationsManager({
               </ul>
             </>
           ) : (
-            <p className="text-sm text-muted-foreground sm:text-base">
+            <p className="text-body-sm text-muted-foreground">
               Ничего не найдено
             </p>
           )}
