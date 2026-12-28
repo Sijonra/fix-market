@@ -5,11 +5,12 @@ import { getLocationById } from '@/lib/queries/getLocationById';
 import LocationsForm from '@/app/(dashboard)/locations/locationsForm';
 import { updateLocation } from '@/lib/actions/updateLocation';
 import ErrorFallback from '@/components/shared/ErrorFallback';
-import { ErrorBanner } from '@/components/shared/ErrorBanner';
+import { DirectoryFormPage } from '@/components/shared/DirectoryFormPage';
+import { ROUTE_LOCATIONS } from '@/lib/constants/routes';
 
 interface IEditLocationPage {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string | string[] }>;
 }
 
 export default async function EditLocationPage({
@@ -33,24 +34,22 @@ export default async function EditLocationPage({
     notFound();
   }
 
-  const errorMessage = getErrorMessage(errorCode);
+  const errorMessage = getErrorMessage(
+    typeof errorCode === 'string' ? errorCode : undefined
+  );
 
   const updateLocationWithId = updateLocation.bind(null, id);
 
   return (
-    <div className="w-full max-w-5xl px-4 py-8 sm:px-6">
-      <h1 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-        Редактирование локации
-      </h1>
-
-      <ErrorBanner message={errorMessage} />
-
-      <div className="rounded-xl border bg-card p-5 sm:p-8">
-        <LocationsForm
-          defaultName={location.name}
-          action={updateLocationWithId}
-        />
-      </div>
-    </div>
+    <DirectoryFormPage
+      title="Редактирование локации"
+      href={ROUTE_LOCATIONS}
+      errorMessage={errorMessage}
+    >
+      <LocationsForm
+        defaultName={location.name}
+        action={updateLocationWithId}
+      />
+    </DirectoryFormPage>
   );
 }

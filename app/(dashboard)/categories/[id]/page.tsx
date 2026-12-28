@@ -5,12 +5,13 @@ import { notFound } from 'next/navigation';
 import { getErrorMessage } from '@/lib/errors';
 import CategoryForm from '@/app/(dashboard)/categories/CategoryForm';
 import { updateCategory } from '@/lib/actions/updateCategory';
-import { ErrorBanner } from '@/components/shared/ErrorBanner';
+import { DirectoryFormPage } from '@/components/shared/DirectoryFormPage';
+import { ROUTE_CATEGORIES } from '@/lib/constants/routes';
 import ErrorFallback from '@/components/shared/ErrorFallback';
 
 interface IEditCategoriesPage {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string | string[] }>;
 }
 
 export default async function EditCategoryPage({
@@ -42,26 +43,25 @@ export default async function EditCategoryPage({
     notFound();
   }
 
-  const errorMessage = getErrorMessage(errorCode);
+  const errorMessage = getErrorMessage(
+    typeof errorCode === 'string' ? errorCode : undefined
+  );
 
   const updateCategoryWithId = updateCategory.bind(null, id);
 
   return (
-    <div className="w-full max-w-5xl px-4 py-8 sm:px-6">
-      <h1 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-        Редактирование категории
-      </h1>
-
-      <ErrorBanner message={errorMessage} />
-      <div className="rounded-xl border bg-card p-5 sm:p-8">
-        <CategoryForm
-          action={updateCategoryWithId}
-          defaultName={category.name}
-          defaultParentId={category.parent_id}
-          parentOptions={parents ?? []}
-          submitButtonText="Сохранить изменения"
-        />
-      </div>
-    </div>
+    <DirectoryFormPage
+      title="Редактирование категории"
+      href={ROUTE_CATEGORIES}
+      errorMessage={errorMessage}
+    >
+      <CategoryForm
+        action={updateCategoryWithId}
+        defaultName={category.name}
+        defaultParentId={category.parent_id}
+        parentOptions={parents ?? []}
+        submitButtonText="Сохранить изменения"
+      />
+    </DirectoryFormPage>
   );
 }

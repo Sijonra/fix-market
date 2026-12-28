@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ROUTE_CATEGORIES } from '@/lib/constants/routes';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -37,7 +38,7 @@ export default function CategoryForm({
   submitButtonText = 'Сохранить',
 }: ICategoryForm) {
   const selectItems = [
-    { value: NO_PARENT_VALUE, label: 'Нет, Верхний уровень' },
+    { value: NO_PARENT_VALUE, label: 'Без родительской категории' },
     ...parentOptions.map((category) => ({
       value: category.id,
       label: category.name,
@@ -47,24 +48,24 @@ export default function CategoryForm({
   const selectDefaultValue = defaultParentId ?? NO_PARENT_VALUE;
 
   return (
-    <form action={action} className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="name" className="text-base sm:text-lg">
-          Название
+    <form action={action} className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="name" className="text-label-lg">
+          Название категории
         </Label>
         <Input
           id="name"
           name="name"
           defaultValue={defaultName}
           placeholder="Например, Смесители"
-          className="h-12 text-base sm:text-lg"
+          className="h-11 w-full text-base md:text-body-md"
           maxLength={CATEGORY_NAME_MAX_LENGTH}
           required
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="parentId" className="text-base sm:text-lg">
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="parentId" className="text-label-lg">
           Родительская категория
         </Label>
         <Select
@@ -72,7 +73,10 @@ export default function CategoryForm({
           items={selectItems}
           defaultValue={selectDefaultValue}
         >
-          <SelectTrigger id="parentId" className="h-12 text-base sm:text-lg">
+          <SelectTrigger
+            id="parentId"
+            className="min-h-11 w-full text-base md:text-body-md"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -88,15 +92,15 @@ export default function CategoryForm({
         </Select>
       </div>
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row">
-        <Button type="submit" className="h-12 px-8">
+      <div className="flex flex-col gap-3 border-t pt-4 sm:flex-row-reverse">
+        <Button type="submit" className="h-11 px-5 text-label-lg">
           {submitButtonText}
         </Button>
         <Button
-          render={<Link href="/categories"></Link>}
+          render={<Link href={ROUTE_CATEGORIES} />}
           nativeButton={false}
           variant="outline"
-          type="button"
+          className="h-11 px-4 text-label-lg"
         >
           Отмена
         </Button>

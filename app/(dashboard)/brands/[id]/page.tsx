@@ -2,14 +2,15 @@ import { UUID_REGEX } from '@/lib/helpers/regex';
 import { notFound } from 'next/navigation';
 import { getErrorMessage } from '@/lib/errors';
 import ErrorFallback from '@/components/shared/ErrorFallback';
-import { ErrorBanner } from '@/components/shared/ErrorBanner';
+import { DirectoryFormPage } from '@/components/shared/DirectoryFormPage';
+import { ROUTE_BRANDS } from '@/lib/constants/routes';
 import { getBrandById } from '@/lib/queries/getBrandById';
 import BrandsForm from '@/app/(dashboard)/brands/BrandsForm';
 import { updateBrand } from '@/lib/actions/updateBrand';
 
 interface IEditBrandPage {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string | string[] }>;
 }
 
 export default async function EditBrandPage({
@@ -33,21 +34,19 @@ export default async function EditBrandPage({
     notFound();
   }
 
-  const errorMessage = getErrorMessage(errorCode);
+  const errorMessage = getErrorMessage(
+    typeof errorCode === 'string' ? errorCode : undefined
+  );
 
   const updateBrandWithId = updateBrand.bind(null, id);
 
   return (
-    <div className="w-full max-w-5xl px-4 py-8 sm:px-6">
-      <h1 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-        Редактирование бренда
-      </h1>
-
-      <ErrorBanner message={errorMessage} />
-
-      <div className="rounded-xl border bg-card p-5 sm:p-8">
-        <BrandsForm defaultName={brand.name} action={updateBrandWithId} />
-      </div>
-    </div>
+    <DirectoryFormPage
+      title="Редактирование бренда"
+      href={ROUTE_BRANDS}
+      errorMessage={errorMessage}
+    >
+      <BrandsForm defaultName={brand.name} action={updateBrandWithId} />
+    </DirectoryFormPage>
   );
 }

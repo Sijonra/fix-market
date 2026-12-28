@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ROUTE_LOCATIONS } from '@/lib/constants/routes';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,31 +17,31 @@ export default function LocationsForm({
   submitButtonText = 'Сохранить',
 }: ILocationsForm) {
   return (
-    <form action={action} className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="name" className="text-base sm:text-lg">
-          Название
+    <form action={action} className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="name" className="text-label-lg">
+          Название локации
         </Label>
         <Input
           id="name"
           name="name"
           defaultValue={defaultName}
-          placeholder="Название локации"
-          className="h-12 text-base sm:text-lg"
+          placeholder="Например, Стеллаж 3, секция B"
+          className="h-11 w-full text-base md:text-body-md"
           maxLength={LOCATION_NAME_MAX_LENGTH}
           required
         />
       </div>
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row">
-        <Button type="submit" className="h-12 px-8">
+      <div className="flex flex-col gap-3 border-t pt-4 sm:flex-row-reverse">
+        <Button type="submit" className="h-11 px-5 text-label-lg">
           {submitButtonText}
         </Button>
         <Button
-          render={<Link href="/locations"></Link>}
+          render={<Link href={ROUTE_LOCATIONS} />}
           nativeButton={false}
           variant="outline"
-          type="button"
+          className="h-11 px-4 text-label-lg"
         >
           Отмена
         </Button>
