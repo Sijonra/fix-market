@@ -15,7 +15,7 @@ export function DirectorySearch({
     <form
       method="get"
       action={href}
-      className="my-4 flex flex-wrap items-center gap-2"
+      className="my-4 flex flex-wrap items-center gap-2 rounded-lg border bg-card p-3 sm:p-4"
     >
       <Input
         type="search"
@@ -24,7 +24,7 @@ export function DirectorySearch({
         placeholder="Поиск по названию"
         defaultValue={query}
         maxLength={maxLength}
-        className="h-11 min-w-0 flex-1"
+        className="h-11 min-w-0 flex-1 sm:max-w-md"
       />
       <Button type="submit" className="h-11">
         Найти
