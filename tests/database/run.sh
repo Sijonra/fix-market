@@ -27,28 +27,12 @@ sql() {
 db=postgres
 sql -c "CREATE ROLE anon NOLOGIN NOBYPASSRLS; CREATE ROLE authenticated NOLOGIN NOBYPASSRLS;"
 
-files=(supabase/migrations/*.sql)
-products=supabase/migrations/20261122184214_add_products_constraints.sql
-brands=supabase/migrations/20261123173218_create_brands_table.sql
-# Фиксируем границу t25, чтобы будущие миграции не меняли предмет аудита.
-for db in original_order fix_market_test; do
-  createdb --maintenance-db=postgres "$db"
-  sql -f tests/database/auth.sql
-  for file in "${files[@]}"; do
-    [[ "$file" != "$products" ]] || break
-    sql -f "$file"
-  done
-  if [[ "$db" == original_order ]]; then
-    if sql -v VERBOSITY=verbose -f "$products" 2>"$work/error" || ! grep -Fq '42P01: relation "public.brands" does not exist' "$work/error"; then
-      cat "$work/error" >&2
-      echo 'Ожидалась ошибка зависимости products от brands' >&2
-      exit 1
-    fi
-    echo "Ожидаемая ошибка исходного порядка подтверждена (42P01, public.brands)"
-    [[ $(sql -Atc "SELECT is_nullable FROM information_schema.columns WHERE table_schema='public' AND table_name='products' AND column_name='is_active'") == YES ]]
-  else
-    sql -f "$brands"
-    sql -f "$products"
-    sql -f tests/database/rls.sql
-  fi
+db=fix_market_test
+createdb --maintenance-db=postgres "$db"
+sql -f tests/database/auth.sql
+
+for file in supabase/migrations/*.sql; do
+  echo "Применяем ${file##*/}"
+  sql -f "$file"
 done
+sql -f tests/database/rls.sql
