@@ -1,6 +1,3 @@
--- Табличные права для CRUD задаём отдельно от проверяемых политик.
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated;
-
 CREATE FUNCTION pg_temp.test_id(n int) RETURNS uuid LANGUAGE sql IMMUTABLE AS $$
   SELECT lpad(n::text, 32, '0')::uuid
 $$;

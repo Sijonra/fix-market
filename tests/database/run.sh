@@ -35,4 +35,5 @@ for file in supabase/migrations/*.sql; do
   echo "Применяем ${file##*/}"
   sql -f "$file"
 done
+sql -f tests/database/privileges.sql
 sql -f tests/database/rls.sql
