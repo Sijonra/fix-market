@@ -28,6 +28,7 @@
 
 | Команда | Назначение |
 | --- | --- |
+| `bash tests/database/run.sh` | [Миграции и RLS на временном PostgreSQL 17](docs/database.md#локальная-проверка-postgresql-17) без подключения к Supabase |
 | `pnpm test` | Модульные тесты Vitest в Node.js без подключения к Supabase |
 | `pnpm exec tsc --noEmit --incremental false` | Проверка типов без записи инкрементального кэша |
 | `pnpm lint` | ESLint |
