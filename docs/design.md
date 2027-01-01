@@ -123,6 +123,21 @@
 
 Если результат неизвестен из-за потери связи, «Проверить результат» повторяет запрос с прежним ключом и содержимым. После успеха показываем итог, «Открыть документ» и «К списку приёмок».
 
+### История приёмок
+
+Владелец принял восемь макетов блока 3.5.
+
+| Экран | Телефон | Компьютер |
+| --- | --- | --- |
+| История | [Открыть](../screens/receiving-history-mobile/ReceivingHistoryMobile.html) | [Открыть](../screens/receiving-history-desktop/ReceivingHistoryDesktop.html) |
+| История с фильтрами | [Открыть](../screens/receiving-history-filtered-mobile/ReceivingHistoryFilteredMobile.html) | [Открыть](../screens/receiving-history-filtered-desktop/ReceivingHistoryFilteredDesktop.html) |
+| Проведённая приёмка | [Открыть](../screens/receiving-detail-posted-mobile/ReceivingDetailPostedMobile.html) | [Открыть](../screens/receiving-detail-posted-desktop/ReceivingDetailPostedDesktop.html) |
+| Отменённая приёмка | [Открыть](../screens/receiving-detail-cancelled-mobile/ReceivingDetailCancelledMobile.html) | [Открыть](../screens/receiving-detail-cancelled-desktop/ReceivingDetailCancelledDesktop.html) |
+
+«Вся история» открывает общий список проведённых и отменённых приёмок. Сначала показываем свежие по дате приёмки. Поиск по номеру накладной сочетается с фильтрами по поставщику и периоду. При возврате из документа сохраняем фильтры, запрос и место прокрутки.
+
+«Открыть документ» после проведения ведёт прямо к приёмке. В документе показываем исходные позиции, цены, реквизиты, автора, сотрудника, который провёл приёмку, и результат сверки. Для отменённой приёмки добавляем причину и ссылку на документ отмены.
+
 ## Исходный интерфейс · t22
 
 Владелец принял внедрение интерфейса MVP в t22. [Результаты проверок](roadmap.md#t22--внедрение-дизайна-fix-market) включают ограничения браузерных прогонов.
