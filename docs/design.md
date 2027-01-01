@@ -94,6 +94,19 @@
 
 Поиск открываем на отдельном экране телефона и в правой панели компьютера рядом с черновиком. При повторном выборе товара сотрудник может изменить имеющуюся строку или добавить ещё одну. После создания карточки возвращаемся к новой позиции с выбранным товаром. Начальный остаток учитывает только запас до поставки.
 
+### Количество и цены в строке приёмки
+
+Владелец принял восемь макетов блока 3.3.
+
+| Экран | Телефон | Компьютер |
+| --- | --- | --- |
+| Позиция с наценкой | [Открыть](../screens/receiving-line-new-mobile/ReceivingLineNewMobile.html) | [Открыть](../screens/receiving-line-new-desktop/ReceivingLineNewDesktop.html) |
+| Редактирование позиции | [Открыть](../screens/receiving-line-edit-mobile/ReceivingLineEditMobile.html) | [Открыть](../screens/receiving-line-edit-desktop/ReceivingLineEditDesktop.html) |
+| Выбор округления | [Открыть](../screens/receiving-line-rounding-mobile/ReceivingLineRoundingMobile.html) | [Открыть](../screens/receiving-line-rounding-desktop/ReceivingLineRoundingDesktop.html) |
+| Ошибка пересчёта | [Открыть](../screens/receiving-line-error-mobile/ReceivingLineErrorMobile.html) | [Открыть](../screens/receiving-line-error-desktop/ReceivingLineErrorDesktop.html) |
+
+Для пересчёта используем раскрываемый блок «Другая единица закупки». По умолчанию закупаем в единице продажи с коэффициентом 1. Для другой единицы указываем её название и количество единиц продажи в одной закупочной. При редактировании строки с пересчётом показываем блок открытым с сохранёнными значениями.
+
 ## Исходный интерфейс · t22
 
 Владелец принял внедрение интерфейса MVP в t22. [Результаты проверок](roadmap.md#t22--внедрение-дизайна-fix-market) включают ограничения браузерных прогонов.
