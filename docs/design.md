@@ -107,6 +107,22 @@
 
 Для пересчёта используем раскрываемый блок «Другая единица закупки». По умолчанию закупаем в единице продажи с коэффициентом 1. Для другой единицы указываем её название и количество единиц продажи в одной закупочной. При редактировании строки с пересчётом показываем блок открытым с сохранёнными значениями.
 
+### Проверка и проведение
+
+Владелец принял десять макетов блока 3.4.
+
+| Экран | Телефон | Компьютер |
+| --- | --- | --- |
+| Суммы совпали | [Открыть](../screens/receiving-check-match-mobile/ReceivingCheckMatchMobile.html) | [Открыть](../screens/receiving-check-match-desktop/ReceivingCheckMatchDesktop.html) |
+| Расхождение сумм | [Открыть](../screens/receiving-check-mismatch-mobile/ReceivingCheckMismatchMobile.html) | [Открыть](../screens/receiving-check-mismatch-desktop/ReceivingCheckMismatchDesktop.html) |
+| Проведение заблокировано | [Открыть](../screens/receiving-check-blocked-mobile/ReceivingCheckBlockedMobile.html) | [Открыть](../screens/receiving-check-blocked-desktop/ReceivingCheckBlockedDesktop.html) |
+| Ожидание результата | [Открыть](../screens/receiving-check-timeout-mobile/ReceivingCheckTimeoutMobile.html) | [Открыть](../screens/receiving-check-timeout-desktop/ReceivingCheckTimeoutDesktop.html) |
+| Приёмка проведена | [Открыть](../screens/receiving-posted-mobile/ReceivingPostedMobile.html) | [Открыть](../screens/receiving-posted-desktop/ReceivingPostedDesktop.html) |
+
+Используем один экран проверки с итогами и изменениями по товарам. Если предупреждений нет, достаточно нажать «Провести приёмку». При расхождении сумм, изменении цены за время паузы или пересчёте в день поставки запрашиваем подтверждение конкретного условия. При блокирующей ошибке показываем причину и сохраняем черновик.
+
+Если результат неизвестен из-за потери связи, «Проверить результат» повторяет запрос с прежним ключом и содержимым. После успеха показываем итог, «Открыть документ» и «К списку приёмок».
+
 ## Исходный интерфейс · t22
 
 Владелец принял внедрение интерфейса MVP в t22. [Результаты проверок](roadmap.md#t22--внедрение-дизайна-fix-market) включают ограничения браузерных прогонов.
